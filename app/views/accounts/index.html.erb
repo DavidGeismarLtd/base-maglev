@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Accounts - Maglev Sites</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+  <div class="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto">
+      <!-- Header -->
+      <div class="bg-white shadow rounded-lg p-6 mb-6">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">Maglev Sites</h1>
+        <p class="text-gray-600">Manage your accounts and their associated Maglev sites</p>
+      </div>
+
+      <!-- Accounts List -->
+      <div class="bg-white shadow rounded-lg overflow-hidden">
+        <% if @accounts.any? %>
+          <ul class="divide-y divide-gray-200">
+            <% @accounts.each do |account| %>
+              <li class="p-6 hover:bg-gray-50 transition">
+                <div class="flex items-center justify-between">
+                  <div class="flex-1">
+                    <div class="flex items-center space-x-3">
+                      <div class="flex-shrink-0">
+                        <div class="h-12 w-12 rounded-full bg-indigo-100 flex items-center justify-center">
+                          <svg class="h-6 w-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                          </svg>
+                        </div>
+                      </div>
+                      <div class="flex-1 min-w-0">
+                        <p class="text-sm font-medium text-gray-900">
+                          Account #<%= account.id %>
+                        </p>
+                        <p class="text-sm text-gray-500">
+                          Created <%= time_ago_in_words(account.created_at) %> ago
+                        </p>
+                        <% if account.maglev_site %>
+                          <div class="mt-2 flex items-center space-x-2">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                              <svg class="mr-1.5 h-2 w-2 text-green-400" fill="currentColor" viewBox="0 0 8 8">
+                                <circle cx="4" cy="4" r="3" />
+                              </svg>
+                              Site Active
+                            </span>
+                            <span class="text-xs text-gray-500">
+                              Handle: <code class="bg-gray-100 px-2 py-0.5 rounded"><%= account.maglev_site.handle %></code>
+                            </span>
+                          </div>
+                        <% else %>
+                          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 mt-2">
+                            No site configured
+                          </span>
+                        <% end %>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ml-4 flex-shrink-0">
+                    <% if account.maglev_site %>
+                      <%= link_to "Edit Site",
+                          maglev.base_editor_url('en', site_handle: account.maglev_site.handle),
+                          class: "inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition",
+                          target: "_blank" %>
+                    <% else %>
+                      <span class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-400 bg-gray-50 cursor-not-allowed">
+                        No Site
+                      </span>
+                    <% end %>
+                  </div>
+                </div>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <div class="text-center py-12">
+            <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+            </svg>
+            <h3 class="mt-2 text-sm font-medium text-gray-900">No accounts</h3>
+            <p class="mt-1 text-sm text-gray-500">Get started by running the seed file.</p>
+            <div class="mt-6">
+              <code class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-mono rounded-md text-gray-700 bg-gray-50">
+                rails db:seed
+              </code>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Stats Footer -->
+      <div class="mt-6 bg-white shadow rounded-lg p-6">
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
+          <div class="px-4 py-5 bg-gray-50 rounded-lg">
+            <dt class="text-sm font-medium text-gray-500 truncate">Total Accounts</dt>
+            <dd class="mt-1 text-3xl font-semibold text-gray-900"><%= @accounts.count %></dd>
+          </div>
+          <div class="px-4 py-5 bg-gray-50 rounded-lg">
+            <dt class="text-sm font-medium text-gray-500 truncate">Active Sites</dt>
+            <dd class="mt-1 text-3xl font-semibold text-gray-900"><%= @accounts.count { |a| a.maglev_site.present? } %></dd>
+          </div>
+          <div class="px-4 py-5 bg-gray-50 rounded-lg">
+            <dt class="text-sm font-medium text-gray-500 truncate">Without Sites</dt>
+            <dd class="mt-1 text-3xl font-semibold text-gray-900"><%= @accounts.count { |a| a.maglev_site.nil? } %></dd>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
