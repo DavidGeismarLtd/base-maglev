@@ -1,0 +1,35 @@
+<%
+  bg_class = case maglev_section.settings.background_style.value
+  when "White"
+    "bg-white"
+  when "Transparent"
+    "bg-transparent"
+  else
+    "bg-light"
+  end
+%>
+
+<%= maglev_section.wrapper_tag.div class: "#{bg_class} py-12" do %>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Title -->
+    <% if maglev_section.settings.show_title.true? %>
+      <%= maglev_section.setting_tag :title, html_tag: 'h2', class: 'text-2xl font-bold text-gray-900 text-center mb-12' %>
+    <% end %>
+
+    <!-- Logos Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center">
+      <% maglev_section.blocks.each do |maglev_block| %>
+        <a href="<%= maglev_block.settings.link %>" class="flex items-center justify-center p-4 grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-200" title="<%= maglev_block.settings.company_name %>">
+          <% if maglev_block.settings.logo_image.present? %>
+            <%= maglev_block.setting_tag :logo_image, class: 'max-h-12 w-auto object-contain' %>
+          <% else %>
+            <div class="text-gray-400 text-sm font-medium text-center">
+              <%= maglev_block.settings.company_name %>
+            </div>
+          <% end %>
+        </a>
+      <% end %>
+    </div>
+  </div>
+<% end %>

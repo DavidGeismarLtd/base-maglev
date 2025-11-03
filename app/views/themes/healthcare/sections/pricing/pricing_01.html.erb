@@ -1,0 +1,60 @@
+<%= maglev_section.wrapper_tag.div class: "bg-white py-20" do %>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <%= maglev_section.setting_tag :title, html_tag: 'h2', class: 'text-4xl font-bold text-gray-900 mb-4' %>
+      <%= maglev_section.setting_tag :subtitle, html_tag: 'p', class: 'text-xl text-gray-600' %>
+    </div>
+
+    <!-- Pricing Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+      <% maglev_section.blocks.each do |maglev_block| %>
+        <%= maglev_block.wrapper_tag.div class: "bg-light border border-gray-200 rounded-xl p-6 hover:border-primary hover:shadow-lg transition-all duration-200" do %>
+
+          <!-- Icon & Price -->
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-14 h-14 rounded-full bg-primary bg-opacity-10 flex items-center justify-center">
+              <%= maglev_block.setting_tag :icon, html_tag: 'i', class: 'text-2xl text-primary' %>
+            </div>
+            <div class="text-right">
+              <%= maglev_block.setting_tag :price, html_tag: 'div', class: 'text-3xl font-bold text-primary' %>
+              <% if maglev_block.settings.duration.present? %>
+                <div class="text-sm text-gray-500"><%= maglev_block.settings.duration %></div>
+              <% end %>
+            </div>
+          </div>
+
+          <!-- Service Name -->
+          <%= maglev_block.setting_tag :service_name, html_tag: 'h3', class: 'text-xl font-bold text-gray-900 mb-3' %>
+
+          <!-- Description -->
+          <%= maglev_block.setting_tag :description, html_tag: 'p', class: 'text-gray-600 text-sm leading-relaxed mb-4' %>
+
+          <!-- Insurance Badge -->
+          <% if maglev_block.settings.insurance_accepted.true? %>
+            <div class="inline-flex items-center gap-2 text-xs font-medium text-green-700 bg-green-50 px-3 py-1 rounded-full">
+              <i class="ri-shield-check-line"></i>
+              <%= maglev_section.settings.insurance_text %>
+            </div>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+
+    <!-- Disclaimer -->
+    <% if maglev_section.settings.show_disclaimer.true? && maglev_section.settings.disclaimer.present? %>
+      <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 text-center">
+        <i class="ri-information-line text-2xl text-primary mb-2"></i>
+        <%= maglev_section.setting_tag :disclaimer, html_tag: 'p', class: 'text-gray-700 text-sm max-w-3xl mx-auto' %>
+      </div>
+    <% end %>
+
+    <!-- CTA -->
+    <% if maglev_section.settings.show_cta.true? %>
+      <div class="mt-8 text-center">
+        <%= maglev_section.setting_tag :cta_button, class: 'btn-primary' %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

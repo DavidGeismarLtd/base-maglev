@@ -1,0 +1,81 @@
+# Healthcare Call to Action - Appointment Booking
+name: "Appointment CTA"
+
+category: cta
+
+description: "A prominent call-to-action section designed to drive conversions. Features headline, body text, and dual CTA buttons (primary and secondary). Supports three background styles: Primary Color, Secondary Color, or Light Gray. Optional background image with overlay. Perfect for encouraging appointment bookings, contact form submissions, or service inquiries. Typically placed at strategic points throughout the page or at the bottom before the footer."
+
+display_during_style_settings_configuration: true
+
+# Definition of the settings
+settings:
+- label: "Title"
+  id: title
+  type: text
+  nb_rows: 3
+  default: "Ready to Take the Next Step in Your Healthcare Journey?"
+
+- label: "Body"
+  id: body
+  type: text
+  html: true
+  line_break: true
+  nb_rows: 5
+  default: "Schedule an appointment with our experienced healthcare professionals today. We're here to provide you with the compassionate, expert care you deserve."
+
+- label: "Button Text"
+  id: button
+  type: link
+  with_text: true
+  default:
+    text: "Book Your Appointment"
+    href: "#appointment"
+
+- label: "Background Color"
+  id: background_style
+  type: select
+  select_options:
+    - label: "Blue Gradient"
+      value: "Blue Gradient"
+    - label: "Green Gradient"
+      value: "Green Gradient"
+    - label: "White Clean"
+      value: "White Clean"
+  default: "Blue Gradient"
+
+blocks:
+  - name: "Trust Badge"
+    type: trust_badge
+    root: true
+    settings:
+      - label: "Icon"
+        id: icon
+        type: text
+        default: "ri-shield-check-line"
+      - label: "Text"
+        id: text
+        type: text
+        default: "HIPAA Compliant"
+
+# Sample content
+sample:
+  settings:
+    title: "Ready to Take the Next Step in Your Healthcare Journey?"
+    body: "Schedule an appointment with our experienced healthcare professionals today. We're here to provide you with the compassionate, expert care you deserve."
+    button:
+      text: "Book Your Appointment"
+      href: "#appointment"
+    background_style: "Blue Gradient"
+  blocks:
+    - type: trust_badge
+      settings:
+        icon: "ri-shield-check-line"
+        text: "HIPAA Compliant"
+    - type: trust_badge
+      settings:
+        icon: "ri-time-line"
+        text: "Same-Day Appointments"
+    - type: trust_badge
+      settings:
+        icon: "ri-award-line"
+        text: "Board Certified"

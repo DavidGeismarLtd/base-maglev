@@ -2,6 +2,7 @@
 # development, test). The code here should be idempotent so that it can be executed at any point in every environment.
 # The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
 
+Account.destroy_all
 puts "🌱 Starting seed process..."
 
 # Create or find an account
@@ -14,7 +15,7 @@ if account.maglev_site.present?
   site = account.maglev_site
 else
   puts "🏗️  Generating Maglev site..."
-  site = account.generate_maglev_site(theme: 'default')
+  site = account.generate_maglev_site(theme: 'healthcare')
 
   if site&.valid?
     puts "✅ Maglev site created successfully!"

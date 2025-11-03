@@ -1,0 +1,60 @@
+name: Compliance & Certifications
+category: compliance
+
+description: "A compliance and trust section for displaying regulatory certifications and security standards. Features customizable trust statement text and optional background image. Includes repeatable compliance badge blocks with badge name, icon, and description (e.g., 'HIPAA Compliant', 'ISO Certified', 'Joint Commission Accredited'). Badges are displayed in a responsive grid layout. Essential for healthcare websites to demonstrate regulatory compliance, data security, and professional accreditations."
+
+settings:
+  - label: "Title"
+    id: title
+    type: text
+    default: "Accreditations & Certifications"
+
+  - label: "Subtitle"
+    id: subtitle
+    type: text
+    default: "Committed to the highest standards of healthcare quality"
+
+  - label: "Trust Statement"
+    id: trust_statement
+    type: text
+    html: true
+    line_break: true
+    nb_rows: 3
+    default: "Our commitment to excellence is validated by rigorous third-party assessments and continuous quality improvement programs."
+
+  - label: "Show Valid Until Badge"
+    id: show_valid_until
+    type: checkbox
+    default: true
+
+blocks:
+  - type: certification_item
+    settings:
+      - label: "Certification Name"
+        id: cert_name
+        type: text
+        default: "ISO 9001:2015"
+
+      - label: "Issuing Body"
+        id: issuing_body
+        type: text
+        default: "International Organization for Standardization"
+
+      - label: "Badge/Logo"
+        id: badge_image
+        type: image
+
+      - label: "Icon"
+        id: icon
+        type: text
+        default: "ri-award-line"
+
+      - label: "Valid Until"
+        id: valid_until
+        type: text
+        default: "2026"
+
+      - label: "Description"
+        id: description
+        type: text
+        default: "Quality management systems certification"

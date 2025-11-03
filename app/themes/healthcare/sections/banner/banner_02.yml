@@ -1,0 +1,139 @@
+# Healthcare Hero Banner - Clinical Team Focus
+name: "Hero Banner - Team Focus"
+
+category: banner
+
+description: "A hero banner section emphasizing the healthcare team with a prominent team photo. Features headline, subtitle, body text, and dual CTAs. Includes two types of repeatable blocks: credential stats (e.g., '25+ Years Experience', '50+ Medical Experts') and accreditation badges (e.g., 'Board Certified', 'Accredited'). Perfect for highlighting medical team expertise and credentials on service or about pages."
+
+# Definition of the settings
+settings:
+- label: "Title"
+  id: title
+  type: text
+  default: "Expert Medical Care"
+
+- label: "Subtitle"
+  id: subtitle
+  type: text
+  default: "From Our Dedicated Healthcare Team"
+
+- label: "Body"
+  id: body
+  type: text
+  html: true
+  line_break: true
+  nb_rows: 5
+  default: "Our board-certified physicians and experienced medical staff are committed to providing you with the highest quality healthcare in a comfortable, state-of-the-art environment."
+
+- label: "Team Image"
+  id: team_image
+  type: image
+  default: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=1200&h=800&fit=crop"
+
+- label: "Primary call to action"
+  id: primary_cta
+  type: link
+  with_text: true
+  default:
+    text: "Meet Our Team"
+    href: "#team"
+
+- label: "Show primary CTA"
+  id: show_primary_cta
+  type: checkbox
+  default: true
+
+- label: "Secondary call to action"
+  id: secondary_cta
+  type: link
+  with_text: true
+  default:
+    text: "Schedule Consultation"
+    href: "#contact"
+
+- label: "Show secondary CTA"
+  id: show_secondary_cta
+  type: checkbox
+  default: true
+
+blocks:
+  - name: "Credential Stat"
+    type: credential_stat
+    root: true
+    settings:
+      - label: "Value"
+        id: value
+        type: text
+        default: "25+"
+      - label: "Label"
+        id: label
+        type: text
+        default: "Years Experience"
+
+  - name: "Accreditation Badge"
+    type: accreditation_badge
+    root: true
+    settings:
+      - label: "Icon"
+        id: icon
+        type: text
+        default: "ri-shield-check-line"
+      - label: "Label"
+        id: label
+        type: text
+        default: "Accredited"
+      - label: "Icon Color"
+        id: icon_color
+        type: select
+        select_options:
+          - label: "Green"
+            value: "text-green-600"
+          - label: "Blue"
+            value: "text-blue-600"
+          - label: "Red"
+            value: "text-red-600"
+        default: "text-green-600"
+
+# Sample content
+sample:
+  settings:
+    title: "Expert Medical Care"
+    subtitle: "From Our Dedicated Healthcare Team"
+    body: "Our board-certified physicians and experienced medical staff are committed to providing you with the highest quality healthcare in a comfortable, state-of-the-art environment."
+    team_image: "/themes/healthcare-team.jpg"
+    primary_cta:
+      text: "Meet Our Team"
+      href: "#team"
+    secondary_cta:
+      text: "Schedule Consultation"
+      href: "#contact"
+    show_primary_cta: true
+    show_secondary_cta: true
+  blocks:
+    - type: credential_stat
+      settings:
+        value: "25+"
+        label: "Years Experience"
+    - type: credential_stat
+      settings:
+        value: "50+"
+        label: "Medical Experts"
+    - type: credential_stat
+      settings:
+        value: "10k+"
+        label: "Patients Served"
+    - type: accreditation_badge
+      settings:
+        icon: "ri-shield-check-line"
+        label: "Accredited"
+        icon_color: "text-green-600"
+    - type: accreditation_badge
+      settings:
+        icon: "ri-award-line"
+        label: "Board Certified"
+        icon_color: "text-blue-600"
+    - type: accreditation_badge
+      settings:
+        icon: "ri-hospital-line"
+        label: "Top Rated"
+        icon_color: "text-blue-600"

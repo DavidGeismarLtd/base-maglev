@@ -1,0 +1,55 @@
+name: Process Steps
+category: process
+
+description: "A step-by-step process section for explaining procedures or patient journeys. Features section title and subtitle. Includes repeatable step item blocks with step number, title, description, and icon. Steps are displayed sequentially with connecting lines or arrows. Perfect for explaining appointment booking process, treatment procedures, patient onboarding, insurance claim steps, or surgical preparation workflows. Helps patients understand what to expect."
+
+settings:
+  - label: "Title"
+    id: title
+    type: text
+    default: "Your Care Journey"
+
+  - label: "Subtitle"
+    id: subtitle
+    type: text
+    default: "A seamless path to better health"
+
+  - label: "Layout Style"
+    id: layout_style
+    type: select
+    select_options:
+      - label: "Horizontal Timeline"
+        value: "Horizontal Timeline"
+      - label: "Vertical Steps"
+        value: "Vertical Steps"
+      - label: "Grid Cards"
+        value: "Grid Cards"
+    default: "Horizontal Timeline"
+
+blocks:
+  - type: step_item
+    settings:
+      - label: "Step Number"
+        id: step_number
+        type: text
+        default: "01"
+
+      - label: "Title"
+        id: title
+        type: text
+        default: "Admission"
+
+      - label: "Description"
+        id: description
+        type: text
+        default: "Quick registration and initial assessment by our triage team"
+
+      - label: "Icon"
+        id: icon
+        type: icon
+        default: "ri-login-box-line"
+
+      - label: "Duration"
+        id: duration
+        type: text
+        default: "15 min"

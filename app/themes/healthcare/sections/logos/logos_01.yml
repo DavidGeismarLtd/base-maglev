@@ -1,0 +1,44 @@
+name: Logos Strip
+category: logos
+
+description: "A logo showcase section for displaying partner organizations, insurance providers, or accreditations. Features optional section title with show/hide toggle. Includes repeatable logo item blocks with logo image, company name (alt text), and optional link. Supports three background styles: White, Light Gray, or Transparent. Logos are displayed in a responsive grid layout. Perfect for showcasing accepted insurance plans, hospital affiliations, certifications, or technology partners."
+
+settings:
+  - label: "Title"
+    id: title
+    type: text
+    default: "Trusted by Leading Insurance Providers"
+
+  - label: "Show Title"
+    id: show_title
+    type: checkbox
+    default: true
+
+  - label: "Background Style"
+    id: background_style
+    type: select
+    select_options:
+      - label: "White"
+        value: "White"
+      - label: "Light Gray"
+        value: "Light Gray"
+      - label: "Transparent"
+        value: "Transparent"
+    default: "Light Gray"
+
+blocks:
+  - type: logo_item
+    settings:
+      - label: "Logo Image"
+        id: logo_image
+        type: image
+
+      - label: "Company Name"
+        id: company_name
+        type: text
+        default: "Insurance Partner"
+
+      - label: "Link"
+        id: link
+        type: text
+        default: "#"

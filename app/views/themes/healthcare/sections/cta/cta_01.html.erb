@@ -1,0 +1,44 @@
+<%
+  bg_class = case maglev_section.settings.background_style.value
+  when "Blue Gradient"
+    "bg-gradient-to-r from-blue-600 to-blue-700"
+  when "Green Gradient"
+    "bg-gradient-to-r from-green-600 to-teal-600"
+  else
+    "bg-white border-2 border-gray-200"
+  end
+
+  text_class = maglev_section.settings.background_style.value == "White Clean" ? "text-gray-900" : "text-white"
+  body_text_class = maglev_section.settings.background_style.value == "White Clean" ? "text-gray-600" : "text-white/90"
+%>
+
+<%= maglev_section.wrapper_tag.section class: "#{bg_class} py-16 lg:py-20" do %>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <!-- Title -->
+    <%= maglev_section.setting_tag :title, html_tag: 'h2', class: "text-3xl sm:text-4xl font-bold #{text_class} mb-6" %>
+
+    <!-- Body -->
+    <%= maglev_section.setting_tag :body, html_tag: 'p', class: "text-lg #{body_text_class} mb-8 max-w-2xl mx-auto leading-relaxed" %>
+
+    <!-- CTA Button -->
+    <div class="flex justify-center">
+      <% if maglev_section.settings.background_style.value == "White Clean" %>
+        <%= maglev_section.setting_tag :button, class: "btn-primary px-8 py-4 text-base shadow-lg hover:shadow-xl" %>
+      <% else %>
+        <%= maglev_section.setting_tag :button, class: "inline-flex items-center px-8 py-4 text-base font-semibold rounded-lg bg-white text-gray-900 hover:bg-gray-50 shadow-lg hover:shadow-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white" %>
+      <% end %>
+    </div>
+
+    <!-- Trust Badges -->
+    <% if maglev_section.blocks.present? %>
+      <div class="mt-12 flex flex-wrap justify-center gap-8 items-center opacity-80">
+        <% maglev_section.blocks.each do |maglev_block| %>
+          <%= maglev_block.wrapper_tag.div class: 'flex items-center gap-2' do %>
+            <i class="<%= maglev_block.settings.icon %> text-2xl <%= text_class %>"></i>
+            <%= maglev_block.setting_tag :text, html_tag: 'span', class: "text-sm font-medium #{text_class}" %>
+          <% end %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

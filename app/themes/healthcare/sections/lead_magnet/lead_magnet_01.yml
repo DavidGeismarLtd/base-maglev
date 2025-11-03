@@ -1,0 +1,88 @@
+name: Lead Magnet
+category: lead_magnet
+
+description: "A lead generation section offering a downloadable resource in exchange for contact information. Features title, subtitle, description, optional background image, and a contact form (name, email, phone). Includes repeatable benefit item blocks (checkmark list of what's included in the download). Displays download icon and file type indicator. Perfect for offering pre-operative checklists, health guides, insurance information PDFs, or patient education materials to capture leads."
+
+settings:
+  - label: "Title"
+    id: title
+    type: text
+    default: "Free Pre-Operative Checklist"
+
+  - label: "Subtitle"
+    id: subtitle
+    type: text
+    default: "Download our comprehensive guide"
+
+  - label: "Description"
+    id: description
+    type: text
+    html: true
+    nb_rows: 3
+    default: "Get our detailed pre-operative checklist to ensure you're fully prepared for your procedure. Includes medication guidelines, fasting instructions, and what to bring."
+
+  - label: "Form Heading"
+    id: form_heading
+    type: text
+    default: "Enter your email to download"
+
+  - label: "Privacy Note"
+    id: privacy_note
+    type: text
+    default: "We respect your privacy. Unsubscribe at any time."
+
+  - label: "Background Image"
+    id: background_image
+    type: image
+
+  - label: "Download Icon"
+    id: download_icon
+    type: text
+    default: "ri-file-download-line"
+
+  - label: "File Type"
+    id: file_type
+    type: text
+    default: "PDF"
+
+blocks:
+  - name: "Benefit Item"
+    type: benefit_item
+    root: true
+    settings:
+      - label: "Benefit Text"
+        id: text
+        type: text
+        default: "Comprehensive preparation guide"
+      - label: "Icon"
+        id: icon
+        type: text
+        default: "ri-check-line"
+
+# Sample content
+sample:
+  settings:
+    title: "Free Pre-Operative Checklist"
+    subtitle: "Download our comprehensive guide"
+    description: "Get our detailed pre-operative checklist to ensure you're fully prepared for your procedure. Includes medication guidelines, fasting instructions, and what to bring."
+    form_heading: "Enter your email to download"
+    privacy_note: "We respect your privacy. Unsubscribe at any time."
+    download_icon: "ri-file-download-line"
+    file_type: "PDF"
+  blocks:
+    - type: benefit_item
+      settings:
+        text: "Comprehensive preparation guide"
+        icon: "ri-check-line"
+    - type: benefit_item
+      settings:
+        text: "Medication & fasting instructions"
+        icon: "ri-check-line"
+    - type: benefit_item
+      settings:
+        text: "What to bring checklist"
+        icon: "ri-check-line"
+    - type: benefit_item
+      settings:
+        text: "Post-operative care tips"
+        icon: "ri-check-line"

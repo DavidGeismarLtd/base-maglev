@@ -1,0 +1,64 @@
+name: Comparison Table
+category: comparison
+
+description: "A comparison table section for contrasting different service options, treatment plans, or membership tiers. Features section title and subtitle. Includes repeatable comparison column blocks (representing different options) with nested feature row children (representing comparison criteria). Each cell can show checkmarks, X marks, or custom text. Perfect for comparing insurance plans, service packages, treatment options, or facility amenities in a clear, side-by-side format."
+
+settings:
+  - label: "Title"
+    id: title
+    type: text
+    default: "Choose Your Care Package"
+
+  - label: "Subtitle"
+    id: subtitle
+    type: text
+    default: "Transparent pricing for quality healthcare"
+
+blocks:
+  - type: package_column
+    settings:
+      - label: "Package Name"
+        id: package_name
+        type: text
+        default: "Preventive"
+
+      - label: "Price"
+        id: price
+        type: text
+        default: "$99"
+
+      - label: "Price Period"
+        id: price_period
+        type: text
+        default: "/month"
+
+      - label: "Description"
+        id: description
+        type: text
+        default: "Essential preventive care for healthy individuals"
+
+      - label: "Is Featured"
+        id: is_featured
+        type: checkbox
+        default: false
+
+      - label: "CTA Button"
+        id: cta_button
+        type: link
+        with_text: true
+        default:
+          text: "Get Started"
+          href: "#"
+
+    blocks:
+      - type: feature_item
+        settings:
+          - label: "Feature Text"
+            id: feature_text
+            type: text
+            default: "Annual health checkup"
+
+          - label: "Is Included"
+            id: is_included
+            type: checkbox
+            default: true

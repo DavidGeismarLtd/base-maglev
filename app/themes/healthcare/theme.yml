@@ -1,0 +1,1081 @@
+# Healthcare Professional Theme
+id: "healthcare"
+
+name: "Healthcare Professional"
+
+description: "A clean, clinical theme designed for healthcare professionals with a focus on credibility, precision, and trust"
+
+section_categories:
+- name: "Navigation"
+  id: nav
+- name: "Hero Banner"
+  id: banner
+- name: "Hero Split"
+  id: hero_split
+- name: "Services"
+  id: services
+- name: "Call to Action"
+  id: cta
+- name: "Features"
+  id: feature
+- name: "Testimonials"
+  id: testimonial
+- name: "Stats & KPIs"
+  id: stats
+- name: "Process & Steps"
+  id: process
+- name: "Comparison Tables"
+  id: comparison
+- name: "Compliance & Certifications"
+  id: compliance
+- name: "Team & Practitioners"
+  id: team
+- name: "Appointment Booking"
+  id: appointment
+- name: "FAQs"
+  id: faq
+- name: "Logos & Partners"
+  id: logos
+- name: "Problem-Solution"
+  id: problem_solution
+- name: "Resources & Articles"
+  id: resources
+- name: "Contact & Locations"
+  id: contact
+- name: "Pricing"
+  id: pricing
+- name: "Lead Magnets"
+  id: lead_magnet
+- name: "Icon Bullets"
+  id: icon_bullets
+- name: "Downloads & Forms"
+  id: downloads
+- name: "Footer"
+  id: footer
+
+# Healthcare-focused style settings with medical blue/green palette
+style_settings:
+  - label: "Primary font"
+    id: primary_font
+    type: select
+    select_options:
+      ["Inter", "Roboto", "Open Sans", "Lato", "Source Sans Pro"]
+    default: "Inter"
+
+  - label: "Color Palette"
+    id: color_palette_divider
+    type: divider
+    with_hint: true
+  - label: "Clean, clinical color scheme for healthcare professionals"
+    id: color_palette_hint
+    type: hint
+
+  - label: "Primary Medical Blue"
+    id: primary_color
+    type: color
+    default: "#0066CC"
+
+  - label: "Secondary Medical Green"
+    id: secondary_color
+    type: color
+    default: "#00A86B"
+
+  - label: "Accent Teal"
+    id: accent_color
+    type: color
+    default: "#008B8B"
+
+  - label: "Background White"
+    id: background_color
+    type: color
+    default: "#FFFFFF"
+
+  - label: "Light Gray Background"
+    id: light_background_color
+    type: color
+    default: "#F8F9FA"
+
+  - label: "Text Dark Gray"
+    id: text_color
+    type: color
+    default: "#2C3E50"
+
+  - label: "Text Light Gray"
+    id: text_secondary_color
+    type: color
+    default: "#6C757D"
+
+  - label: "Primary Button"
+    id: btn_primary_divider
+    type: divider
+    with_hint: true
+  - label: "Examples: Book Appointment, Contact Us, Learn More"
+    id: btn_primary_hint
+    type: hint
+  - label: "Background color"
+    id: btn_primary_background_color
+    type: color
+    default: "#0066CC"
+  - label: "Text color"
+    id: btn_primary_text_color
+    type: color
+    default: "#FFFFFF"
+
+  - label: "Secondary Button"
+    id: btn_secondary_divider
+    type: divider
+    with_hint: true
+  - label: "Examples: View Services, Read More"
+    id: btn_secondary_hint
+    type: hint
+  - label: "Background color"
+    id: btn_secondary_background_color
+    type: color
+    default: "#00A86B"
+  - label: "Text color"
+    id: btn_secondary_text_color
+    type: color
+    default: "#FFFFFF"
+
+# RemixIcon library for medical and healthcare icons
+icons: [
+  "ri-hospital-line", "ri-hospital-fill", "ri-stethoscope-line", "ri-stethoscope-fill",
+  "ri-heart-pulse-line", "ri-heart-pulse-fill", "ri-mental-health-line", "ri-mental-health-fill",
+  "ri-health-book-line", "ri-health-book-fill", "ri-first-aid-kit-line", "ri-first-aid-kit-fill",
+  "ri-nurse-line", "ri-nurse-fill", "ri-syringe-line", "ri-syringe-fill",
+  "ri-capsule-line", "ri-capsule-fill", "ri-medicine-bottle-line", "ri-medicine-bottle-fill",
+  "ri-microscope-line", "ri-microscope-fill", "ri-test-tube-line", "ri-test-tube-fill",
+  "ri-lungs-line", "ri-lungs-fill", "ri-thermometer-line", "ri-thermometer-fill",
+  "ri-surgical-mask-line", "ri-surgical-mask-fill", "ri-hand-sanitizer-line", "ri-hand-sanitizer-fill",
+  "ri-wheelchair-line", "ri-wheelchair-fill", "ri-empathize-line", "ri-empathize-fill",
+  "ri-user-heart-line", "ri-user-heart-fill", "ri-shield-cross-line", "ri-shield-cross-fill",
+  "ri-calendar-check-line", "ri-calendar-check-fill", "ri-time-line", "ri-time-fill",
+  "ri-phone-line", "ri-phone-fill", "ri-mail-line", "ri-mail-fill",
+  "ri-map-pin-line", "ri-map-pin-fill", "ri-building-line", "ri-building-fill",
+  "ri-check-line", "ri-check-fill", "ri-close-line", "ri-close-fill",
+  "ri-arrow-right-line", "ri-arrow-left-line", "ri-arrow-down-line", "ri-arrow-up-line",
+  "ri-star-line", "ri-star-fill", "ri-award-line", "ri-award-fill",
+  "ri-team-line", "ri-team-fill", "ri-user-line", "ri-user-fill"
+]
+
+pages:
+# Homepage - Comprehensive overview with new sections
+- title: "Home"
+  path: "/index"
+  sections:
+  - type: "nav_01"
+    settings:
+      logo: "https://api.logoipsum.com/logo-1.svg"
+    blocks:
+    - type: link_group
+      settings: []
+      children:
+      - type: link_item
+        settings:
+          link:
+            text: "Services"
+            href: "/services"
+      - type: link_item
+        settings:
+          link:
+            text: "Pricing"
+            href: "/pricing"
+      - type: link_item
+        settings:
+          link:
+            text: "About"
+            href: "/about"
+      - type: link_item
+        settings:
+          link:
+            text: "Contact"
+            href: "/contact"
+    - type: button_group
+      settings: []
+      children:
+      - type: button_item
+        settings:
+          button:
+            text: "Book Appointment"
+            href: "/contact"
+          is_primary: true
+
+  - type: "hero_split_01"
+    settings:
+      title: "Advanced Healthcare Facility"
+      subtitle: "Compassionate Care When You Need It Most"
+      service_scope: "24/7 Emergency Care • Specialized Diagnostics • Surgical Excellence"
+      body: "State-of-the-art medical facility equipped with the latest technology and staffed by board-certified specialists dedicated to your health and wellbeing."
+      primary_cta:
+        text: "Schedule Appointment"
+        href: "/contact"
+      secondary_cta:
+        text: "Virtual Tour"
+        href: "#"
+      overlay_opacity: "Medium"
+      content_position: "Left"
+    blocks: []
+
+  - type: "stats_01"
+    settings:
+      title: "Healthcare Excellence by the Numbers"
+      background_style: "Primary Color"
+      show_title: false
+    blocks:
+    - type: stat_item
+      settings:
+        value: "500+"
+        label: "Bed Capacity"
+        icon: "ri-hotel-bed-line"
+        description: "State-of-the-art patient rooms"
+    - type: stat_item
+      settings:
+        value: "< 2hrs"
+        label: "Lab Turnaround"
+        icon: "ri-test-tube-line"
+        description: "Fast, accurate results"
+    - type: stat_item
+      settings:
+        value: "98%"
+        label: "Patient Satisfaction"
+        icon: "ri-heart-pulse-line"
+        description: "Verified patient reviews"
+    - type: stat_item
+      settings:
+        value: "50+"
+        label: "Specialists"
+        icon: "ri-team-line"
+        description: "Board-certified physicians"
+
+  - type: "icon_bullets_01"
+    settings:
+      title: "State-of-the-Art Medical Equipment"
+      subtitle: "Advanced technology for accurate diagnostics and effective treatment"
+      layout_style: "Grid"
+    blocks:
+    - type: bullet_item
+      settings:
+        title: "3.0 Tesla MRI"
+        description: "High-field strength for superior image quality and faster scan times"
+        icon: "ri-scan-line"
+        highlight_value: "3.0T"
+    - type: bullet_item
+      settings:
+        title: "64-Slice CT Scanner"
+        description: "Advanced cardiac and vascular imaging with minimal radiation"
+        icon: "ri-heart-pulse-line"
+        highlight_value: "64"
+    - type: bullet_item
+      settings:
+        title: "Digital X-Ray"
+        description: "Instant imaging with 90% less radiation exposure"
+        icon: "ri-contrast-line"
+        highlight_value: "-90%"
+    - type: bullet_item
+      settings:
+        title: "Robotic Surgery"
+        description: "Minimally invasive procedures with precision robotics"
+        icon: "ri-robot-line"
+        highlight_value: "Da Vinci"
+    - type: bullet_item
+      settings:
+        title: "CLIA Certified Lab"
+        description: "On-site laboratory with rapid turnaround times"
+        icon: "ri-test-tube-line"
+        highlight_value: "CLIA"
+    - type: bullet_item
+      settings:
+        title: "Telemedicine Platform"
+        description: "Secure virtual consultations from anywhere"
+        icon: "ri-video-line"
+        highlight_value: "24/7"
+
+  - type: "process_01"
+    settings:
+      title: "Your Care Journey"
+      subtitle: "A seamless path to better health"
+      layout_style: "Horizontal Timeline"
+    blocks:
+    - type: step_item
+      settings:
+        step_number: "01"
+        title: "Admission"
+        description: "Quick registration and initial assessment by our triage team"
+        icon: "ri-login-box-line"
+        duration: "15 min"
+    - type: step_item
+      settings:
+        step_number: "02"
+        title: "Diagnosis"
+        description: "Comprehensive evaluation using advanced diagnostic tools"
+        icon: "ri-stethoscope-line"
+        duration: "30-60 min"
+    - type: step_item
+      settings:
+        step_number: "03"
+        title: "Treatment"
+        description: "Personalized care plan delivered by expert medical team"
+        icon: "ri-medicine-bottle-line"
+        duration: "Varies"
+    - type: step_item
+      settings:
+        step_number: "04"
+        title: "Follow-up"
+        description: "Ongoing monitoring and support for optimal recovery"
+        icon: "ri-calendar-check-line"
+        duration: "As needed"
+
+  - type: "services_01"
+    settings:
+      title: "Comprehensive Medical Services"
+      body: "From routine checkups to specialized treatments, we offer a full range of healthcare services."
+    blocks:
+    - type: service_item
+      settings:
+        name: "Primary Care"
+        icon: "ri-stethoscope-line"
+        description: "Comprehensive primary care for all ages with focus on preventive health."
+    - type: service_item
+      settings:
+        name: "Emergency Care"
+        icon: "ri-first-aid-kit-line"
+        description: "24/7 emergency services with rapid response and expert trauma care."
+    - type: service_item
+      settings:
+        name: "Cardiology"
+        icon: "ri-heart-pulse-line"
+        description: "Advanced cardiac care including diagnostics and interventional procedures."
+    - type: service_item
+      settings:
+        name: "Orthopedics"
+        icon: "ri-wheelchair-line"
+        description: "Comprehensive bone and joint care from injury to rehabilitation."
+    - type: service_item
+      settings:
+        name: "Diagnostic Imaging"
+        icon: "ri-scan-line"
+        description: "State-of-the-art MRI, CT, and X-ray services with same-day results."
+    - type: service_item
+      settings:
+        name: "Laboratory Services"
+        icon: "ri-test-tube-line"
+        description: "CLIA-certified lab with comprehensive testing and rapid turnaround."
+
+  - type: "compliance_01"
+    settings:
+      title: "Accreditations & Certifications"
+      subtitle: "Committed to the highest standards of healthcare quality"
+    blocks:
+    - type: certification_item
+      settings:
+        cert_name: "ISO 9001:2015"
+        issuing_body: "International Organization for Standardization"
+        icon: "ri-award-line"
+        valid_until: "2026"
+        description: "Quality management systems certification"
+    - type: certification_item
+      settings:
+        cert_name: "Joint Commission"
+        issuing_body: "The Joint Commission"
+        icon: "ri-shield-check-line"
+        valid_until: "2025"
+        description: "Hospital accreditation for patient safety and quality"
+    - type: certification_item
+      settings:
+        cert_name: "CLIA Certified"
+        issuing_body: "Centers for Medicare & Medicaid Services"
+        icon: "ri-test-tube-line"
+        valid_until: "2026"
+        description: "Clinical Laboratory Improvement Amendments certification"
+
+  - type: "testimonial_01"
+    settings:
+      title: "What Our Patients Say"
+      body: "Real experiences from real patients who have trusted us with their healthcare."
+    blocks:
+    - type: testimonial_item
+      settings:
+        name: "Sarah Johnson"
+        service: "Primary Care"
+        rating: "5"
+        testimonial: "The care I received was exceptional. The medical team was professional, compassionate, and truly listened to my concerns."
+        photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop"
+    - type: testimonial_item
+      settings:
+        name: "Michael Chen"
+        service: "Cardiology"
+        rating: "5"
+        testimonial: "Outstanding medical expertise combined with genuine care. The doctors took time to explain everything clearly."
+        photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop"
+    - type: testimonial_item
+      settings:
+        name: "Emily Rodriguez"
+        service: "Preventive Care"
+        rating: "5"
+        testimonial: "I appreciate the focus on preventive care and wellness. The team helped me develop a comprehensive health plan."
+        photo: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop"
+
+  - type: "logos_01"
+    settings:
+      title: "Trusted by Leading Insurance Providers"
+      show_title: true
+      background_style: "Light Gray"
+    blocks:
+    - type: logo_item
+      settings:
+        company_name: "Blue Cross Blue Shield"
+        link: "#"
+    - type: logo_item
+      settings:
+        company_name: "Aetna"
+        link: "#"
+    - type: logo_item
+      settings:
+        company_name: "UnitedHealthcare"
+        link: "#"
+    - type: logo_item
+      settings:
+        company_name: "Cigna"
+        link: "#"
+    - type: logo_item
+      settings:
+        company_name: "Humana"
+        link: "#"
+    - type: logo_item
+      settings:
+        company_name: "Medicare"
+        link: "#"
+
+  - type: "cta_01"
+    settings:
+      title: "Ready to Experience World-Class Healthcare?"
+      body: "Schedule an appointment with our experienced healthcare professionals today."
+      button:
+        text: "Book Your Appointment"
+        href: "/contact"
+      background_style: "Blue Gradient"
+    blocks: []
+
+  - type: "footer_01"
+    settings:
+      copyright: "© 2025 Healthcare Professional. All rights reserved."
+      address: "123 Medical Center Drive<br>Suite 100<br>City, State 12345"
+      phone: "(555) 123-4567"
+      email: "info@healthcare.com"
+    blocks: []
+
+# Pricing Page - Transparent pricing for private services
+- title: "Pricing"
+  path: "/pricing"
+  sections:
+  - type: "nav_01"
+    settings:
+      logo: "https://api.logoipsum.com/logo-1.svg"
+    blocks:
+    - type: link_group
+      settings: []
+      children:
+      - type: link_item
+        settings:
+          link:
+            text: "Services"
+            href: "/services"
+      - type: link_item
+        settings:
+          link:
+            text: "Pricing"
+            href: "/pricing"
+      - type: link_item
+        settings:
+          link:
+            text: "About"
+            href: "/about"
+      - type: link_item
+        settings:
+          link:
+            text: "Contact"
+            href: "/contact"
+    - type: button_group
+      settings: []
+      children:
+      - type: button_item
+        settings:
+          button:
+            text: "Book Appointment"
+            href: "/contact"
+          is_primary: true
+
+  - type: "banner_01"
+    settings:
+      title: "Transparent Pricing"
+      subtitle: "Quality Healthcare You Can Afford"
+      body: "We believe in transparent, upfront pricing for all our private healthcare services. No hidden fees, no surprises."
+      primary_cta:
+        text: "View Care Packages"
+        href: "#packages"
+      secondary_cta:
+        text: "Contact Billing"
+        href: "/contact"
+      show_primary_cta: true
+      show_secondary_cta: true
+    blocks: []
+
+  - type: "comparison_01"
+    settings:
+      title: "Choose Your Care Package"
+      subtitle: "Transparent pricing for quality healthcare"
+    blocks:
+    - type: package_column
+      settings:
+        package_name: "Preventive"
+        price: "$99"
+        price_period: "/month"
+        description: "Essential preventive care for healthy individuals"
+        is_featured: false
+        cta_button:
+          text: "Get Started"
+          href: "/contact"
+      blocks:
+      - type: feature_item
+        settings:
+          feature_text: "Annual health checkup"
+          is_included: true
+      - type: feature_item
+        settings:
+          feature_text: "Basic lab work"
+          is_included: true
+      - type: feature_item
+        settings:
+          feature_text: "Vaccinations"
+          is_included: true
+      - type: feature_item
+        settings:
+          feature_text: "Telehealth consultations"
+          is_included: true
+      - type: feature_item
+        settings:
+          feature_text: "Specialist referrals"
+          is_included: false
+      - type: feature_item
+        settings:
+          feature_text: "Advanced diagnostics"
+          is_included: false
+    - type: package_column
+      settings:
+        package_name: "Standard"
+        price: "$199"
+        price_period: "/month"
+        description: "Comprehensive care for ongoing health management"
+        is_featured: true
+        cta_button:
+          text: "Most Popular"
+          href: "/contact"
+      blocks:
+      - type: feature_item
+        settings:
+          feature_text: "Bi-annual health checkups"
+          is_included: true
+      - type: feature_item
+        settings:
+          feature_text: "Comprehensive lab work"
+          is_included: true
+      - type: feature_item
+        settings:
+          feature_text: "All vaccinations"
+          is_included: true
+      - type: feature_item
+        settings:
+          feature_text: "Unlimited telehealth"
+          is_included: true
+      - type: feature_item
+        settings:
+          feature_text: "Specialist referrals"
+          is_included: true
+      - type: feature_item
+        settings:
+          feature_text: "Advanced diagnostics"
+          is_included: false
+    - type: package_column
+      settings:
+        package_name: "Premium"
+        price: "$349"
+        price_period: "/month"
+        description: "Complete healthcare with priority access"
+        is_featured: false
+        cta_button:
+          text: "Get Premium"
+          href: "/contact"
+      blocks:
+      - type: feature_item
+        settings:
+          feature_text: "Quarterly health checkups"
+          is_included: true
+      - type: feature_item
+        settings:
+          feature_text: "Full diagnostic panel"
+          is_included: true
+      - type: feature_item
+        settings:
+          feature_text: "All vaccinations"
+          is_included: true
+      - type: feature_item
+        settings:
+          feature_text: "24/7 telehealth access"
+          is_included: true
+      - type: feature_item
+        settings:
+          feature_text: "Priority specialist access"
+          is_included: true
+      - type: feature_item
+        settings:
+          feature_text: "Advanced diagnostics included"
+          is_included: true
+
+  - type: "pricing_01"
+    settings:
+      title: "Individual Service Pricing"
+      subtitle: "Pay-as-you-go options for specific services"
+      disclaimer: "Prices are estimates and may vary based on individual circumstances. Insurance coverage may apply. Contact our billing department for exact pricing."
+    blocks:
+    - type: service_price_item
+      settings:
+        service_name: "General Consultation"
+        price: "$150"
+        duration: "30 min"
+        description: "Comprehensive health assessment with board-certified physician"
+        icon: "ri-stethoscope-line"
+        insurance_accepted: true
+    - type: service_price_item
+      settings:
+        service_name: "Specialist Consultation"
+        price: "$250"
+        duration: "45 min"
+        description: "Expert evaluation by specialty-trained physician"
+        icon: "ri-hospital-line"
+        insurance_accepted: true
+    - type: service_price_item
+      settings:
+        service_name: "Basic Lab Panel"
+        price: "$85"
+        duration: "15 min"
+        description: "Complete blood count, metabolic panel, lipid profile"
+        icon: "ri-test-tube-line"
+        insurance_accepted: true
+    - type: service_price_item
+      settings:
+        service_name: "X-Ray (Single View)"
+        price: "$120"
+        duration: "20 min"
+        description: "Digital X-ray imaging with radiologist interpretation"
+        icon: "ri-contrast-line"
+        insurance_accepted: true
+    - type: service_price_item
+      settings:
+        service_name: "Telehealth Visit"
+        price: "$75"
+        duration: "20 min"
+        description: "Virtual consultation via secure video platform"
+        icon: "ri-video-line"
+        insurance_accepted: true
+    - type: service_price_item
+      settings:
+        service_name: "Annual Physical"
+        price: "$200"
+        duration: "60 min"
+        description: "Comprehensive annual health examination and screening"
+        icon: "ri-health-book-line"
+        insurance_accepted: true
+
+  - type: "faq_01"
+    settings:
+      title: "Pricing & Insurance FAQs"
+      subtitle: "Common questions about costs and coverage"
+      layout_style: "Accordion"
+    blocks:
+    - type: faq_item
+      settings:
+        question: "What insurance plans do you accept?"
+        answer: "We accept most major insurance plans including Blue Cross Blue Shield, Aetna, UnitedHealthcare, Cigna, Humana, Medicare, and Medicaid. Please contact our billing department to verify your specific coverage."
+        icon: "ri-shield-check-line"
+    - type: faq_item
+      settings:
+        question: "Do you offer payment plans?"
+        answer: "Yes, we offer flexible payment plans for patients without insurance or for services not covered by insurance. Our billing team can work with you to create a payment schedule that fits your budget."
+        icon: "ri-money-dollar-circle-line"
+    - type: faq_item
+      settings:
+        question: "What's included in the care packages?"
+        answer: "Each care package includes the services listed in the comparison table above. All packages include access to our patient portal, electronic health records, and 24/7 emergency support. Premium packages include priority scheduling and concierge services."
+        icon: "ri-file-list-line"
+    - type: faq_item
+      settings:
+        question: "Can I switch between packages?"
+        answer: "Yes, you can upgrade or downgrade your care package at any time. Changes take effect at the start of your next billing cycle. Contact our patient services team to make changes to your plan."
+        icon: "ri-refresh-line"
+
+  - type: "footer_01"
+    settings:
+      copyright: "© 2025 Healthcare Professional. All rights reserved."
+      address: "123 Medical Center Drive<br>Suite 100<br>City, State 12345"
+      phone: "(555) 123-4567"
+      email: "info@healthcare.com"
+    blocks: []
+
+# Contact Page - Multiple locations with contact forms
+- title: "Contact Us"
+  path: "/contact"
+  sections:
+  - type: "nav_01"
+    settings:
+      logo: "https://api.logoipsum.com/logo-1.svg"
+    blocks:
+    - type: link_group
+      settings: []
+      children:
+      - type: link_item
+        settings:
+          link:
+            text: "Services"
+            href: "/services"
+      - type: link_item
+        settings:
+          link:
+            text: "Pricing"
+            href: "/pricing"
+      - type: link_item
+        settings:
+          link:
+            text: "About"
+            href: "/about"
+      - type: link_item
+        settings:
+          link:
+            text: "Contact"
+            href: "/contact"
+    - type: button_group
+      settings: []
+      children:
+      - type: button_item
+        settings:
+          button:
+            text: "Book Appointment"
+            href: "/contact"
+          is_primary: true
+
+  - type: "banner_01"
+    settings:
+      title: "Get in Touch"
+      subtitle: "We're Here to Help"
+      body: "Have questions about our services? Need to schedule an appointment? Our friendly staff is ready to assist you."
+      primary_cta:
+        text: "Call Now"
+        href: "tel:5551234567"
+      secondary_cta:
+        text: "Email Us"
+        href: "mailto:info@healthcare.com"
+      show_primary_cta: true
+      show_secondary_cta: true
+    blocks: []
+
+  - type: "contact_01"
+    settings:
+      title: "Our Locations"
+      subtitle: "Multiple facilities to serve you better"
+    blocks:
+    - type: location_item
+      settings:
+        location_name: "Main Medical Center"
+        address: "123 Medical Center Drive, Suite 100, City, State 12345"
+        phone: "(555) 123-4567"
+        email: "main@healthcare.com"
+        hours: "Mon-Fri: 7:00 AM - 8:00 PM<br>Sat-Sun: 8:00 AM - 5:00 PM"
+        emergency_hours: "Emergency Department: 24/7"
+        map_url: "https://maps.google.com"
+      children:
+        - type: service_item
+          settings:
+            service_name: "Emergency Care"
+        - type: service_item
+          settings:
+            service_name: "Surgery"
+        - type: service_item
+          settings:
+            service_name: "Cardiology"
+        - type: service_item
+          settings:
+            service_name: "Orthopedics"
+        - type: service_item
+          settings:
+            service_name: "Imaging"
+        - type: service_item
+          settings:
+            service_name: "Laboratory"
+    - type: location_item
+      settings:
+        location_name: "North Campus Clinic"
+        address: "456 Healthcare Boulevard, City, State 12346"
+        phone: "(555) 234-5678"
+        email: "north@healthcare.com"
+        hours: "Mon-Fri: 8:00 AM - 6:00 PM<br>Sat: 9:00 AM - 2:00 PM<br>Sun: Closed"
+        emergency_hours: "Urgent Care: Mon-Sun 8:00 AM - 10:00 PM"
+        map_url: "https://maps.google.com"
+      children:
+        - type: service_item
+          settings:
+            service_name: "Primary Care"
+        - type: service_item
+          settings:
+            service_name: "Pediatrics"
+        - type: service_item
+          settings:
+            service_name: "Women's Health"
+        - type: service_item
+          settings:
+            service_name: "Urgent Care"
+    - type: location_item
+      settings:
+        location_name: "Specialty Care Center"
+        address: "789 Wellness Way, City, State 12347"
+        phone: "(555) 345-6789"
+        email: "specialty@healthcare.com"
+        hours: "Mon-Fri: 8:00 AM - 5:00 PM<br>Sat-Sun: Closed"
+        emergency_hours: "By appointment only"
+        map_url: "https://maps.google.com"
+      children:
+        - type: service_item
+          settings:
+            service_name: "Neurology"
+        - type: service_item
+          settings:
+            service_name: "Oncology"
+        - type: service_item
+          settings:
+            service_name: "Endocrinology"
+        - type: service_item
+          settings:
+            service_name: "Rheumatology"
+
+  - type: "lead_magnet_01"
+    settings:
+      title: "Download Our Patient Guide"
+      subtitle: "Everything you need to know for your first visit"
+      description: "Get our comprehensive patient guide with pre-admission forms, insurance information, and what to expect during your visit."
+      form_heading: "Get Your Free Patient Guide"
+      privacy_note: "We respect your privacy. Your information will never be shared."
+      file_type: "PDF"
+      download_icon: "ri-file-download-line"
+    blocks: []
+
+  - type: "faq_01"
+    settings:
+      title: "Frequently Asked Questions"
+      subtitle: "Quick answers to common questions"
+      layout_style: "Two Column"
+    blocks:
+    - type: faq_item
+      settings:
+        question: "Do I need a referral to see a specialist?"
+        answer: "It depends on your insurance plan. Some plans require a referral from your primary care physician, while others allow direct access to specialists. Contact your insurance provider or our billing department for clarification."
+        icon: "ri-question-line"
+    - type: faq_item
+      settings:
+        question: "What should I bring to my appointment?"
+        answer: "Please bring a valid photo ID, your insurance card, a list of current medications, and any relevant medical records. If this is your first visit, arrive 15 minutes early to complete registration."
+        icon: "ri-file-list-line"
+    - type: faq_item
+      settings:
+        question: "Do you offer telehealth appointments?"
+        answer: "Yes, we offer secure video consultations for many types of appointments. Ask about telehealth options when scheduling your visit."
+        icon: "ri-video-line"
+    - type: faq_item
+      settings:
+        question: "What are your payment options?"
+        answer: "We accept cash, credit cards, debit cards, and most major insurance plans. Payment plans are available for patients without insurance or for services not covered by insurance."
+        icon: "ri-money-dollar-circle-line"
+    - type: faq_item
+      settings:
+        question: "How do I access my medical records?"
+        answer: "You can access your medical records 24/7 through our secure patient portal. If you need assistance setting up your account, our staff can help during your next visit."
+        icon: "ri-file-text-line"
+    - type: faq_item
+      settings:
+        question: "Do you have parking available?"
+        answer: "Yes, we offer free parking at all our locations. Accessible parking spaces are available near all entrances."
+        icon: "ri-parking-line"
+
+  - type: "footer_01"
+    settings:
+      copyright: "© 2025 Healthcare Professional. All rights reserved."
+      address: "123 Medical Center Drive<br>Suite 100<br>City, State 12345"
+      phone: "(555) 123-4567"
+      email: "info@healthcare.com"
+    blocks: []
+
+# About Page - Mission, values, and story
+- title: "About Us"
+  path: "/about"
+  sections:
+  - type: "nav_01"
+    settings:
+      logo: "https://api.logoipsum.com/logo-1.svg"
+    blocks:
+    - type: link_group
+      settings: []
+      children:
+      - type: link_item
+        settings:
+          link:
+            text: "Services"
+            href: "/services"
+      - type: link_item
+        settings:
+          link:
+            text: "Pricing"
+            href: "/pricing"
+      - type: link_item
+        settings:
+          link:
+            text: "About"
+            href: "/about"
+      - type: link_item
+        settings:
+          link:
+            text: "Contact"
+            href: "/contact"
+    - type: button_group
+      settings: []
+      children:
+      - type: button_item
+        settings:
+          button:
+            text: "Book Appointment"
+            href: "/contact"
+          is_primary: true
+
+  - type: "banner_02"
+    settings:
+      title: "Our Mission"
+      subtitle: "Excellence in Healthcare Since 1998"
+      body: "For over 25 years, we've been committed to providing exceptional healthcare services with compassion, integrity, and clinical excellence."
+      team_image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=1200&h=800&fit=crop"
+      primary_cta:
+        text: "Our Services"
+        href: "/services"
+      secondary_cta:
+        text: "Contact Us"
+        href: "/contact"
+      show_primary_cta: true
+      show_secondary_cta: true
+    blocks: []
+
+  - type: "stats_01"
+    settings:
+      title: "Our Impact"
+      background_style: "Light Gray"
+      show_title: true
+    blocks:
+    - type: stat_item
+      settings:
+        value: "25+"
+        label: "Years of Service"
+        icon: "ri-calendar-line"
+        description: "Serving our community since 1998"
+    - type: stat_item
+      settings:
+        value: "100K+"
+        label: "Patients Served"
+        icon: "ri-user-heart-line"
+        description: "Lives touched and improved"
+    - type: stat_item
+      settings:
+        value: "150+"
+        label: "Medical Staff"
+        icon: "ri-team-line"
+        description: "Dedicated healthcare professionals"
+    - type: stat_item
+      settings:
+        value: "98%"
+        label: "Satisfaction Rate"
+        icon: "ri-star-fill"
+        description: "Based on patient surveys"
+
+  - type: "feature_01"
+    settings:
+      title: "Our Core Values"
+      body: "These principles guide everything we do and shape the care we provide."
+    blocks:
+    - type: feature_item
+      settings:
+        name: "Clinical Excellence"
+        icon: "ri-award-line"
+        description: "We maintain the highest standards of medical practice through continuous education and evidence-based care."
+    - type: feature_item
+      settings:
+        name: "Patient First"
+        icon: "ri-user-heart-line"
+        description: "Every decision we make prioritizes the wellbeing, comfort, and dignity of our patients."
+    - type: feature_item
+      settings:
+        name: "Compassionate Care"
+        icon: "ri-heart-pulse-line"
+        description: "We treat every patient with empathy, respect, and understanding during their healthcare journey."
+    - type: feature_item
+      settings:
+        name: "Innovation"
+        icon: "ri-microscope-line"
+        description: "We embrace cutting-edge medical technology and innovative treatment approaches."
+    - type: feature_item
+      settings:
+        name: "Integrity"
+        icon: "ri-shield-check-line"
+        description: "We uphold the highest ethical standards in all aspects of patient care and business practices."
+    - type: feature_item
+      settings:
+        name: "Collaboration"
+        icon: "ri-team-line"
+        description: "We work together as a multidisciplinary team to provide comprehensive, coordinated care."
+
+  - type: "testimonial_01"
+    settings:
+      title: "Patient Success Stories"
+      body: "Hear from patients whose lives we've had the privilege to impact."
+    blocks:
+    - type: testimonial_item
+      settings:
+        name: "Robert Williams"
+        service: "Cardiac Care"
+        rating: "5"
+        testimonial: "After my heart surgery, the care team went above and beyond. They supported my entire recovery journey with compassion and expertise."
+        photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop"
+    - type: testimonial_item
+      settings:
+        name: "Lisa Martinez"
+        service: "Diabetes Management"
+        rating: "5"
+        testimonial: "Managing my diabetes was overwhelming until I found this practice. They created a personalized plan that fits my life."
+        photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop"
+    - type: testimonial_item
+      settings:
+        name: "James Thompson"
+        service: "Orthopedic Care"
+        rating: "5"
+        testimonial: "From diagnosis to recovery, the orthopedic team was exceptional. I'm back to playing tennis thanks to their expert care."
+        photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop"
+
+  - type: "cta_01"
+    settings:
+      title: "Experience the Difference"
+      body: "Join thousands of patients who trust us with their healthcare. Schedule your appointment today."
+      button:
+        text: "Get Started"
+        href: "/contact"
+      background_style: "Blue Gradient"
+    blocks: []
+
+  - type: "footer_01"
+    settings:
+      copyright: "© 2025 Healthcare Professional. All rights reserved."
+      address: "123 Medical Center Drive<br>Suite 100<br>City, State 12345"
+      phone: "(555) 123-4567"
+      email: "info@healthcare.com"
+    blocks: []

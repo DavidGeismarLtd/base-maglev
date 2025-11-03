@@ -1,0 +1,80 @@
+# Healthcare Features - Why Choose Us
+name: "Why Choose Us"
+
+category: feature
+
+description: "A features section highlighting reasons to choose a healthcare provider. Features section title and body text. Includes repeatable feature item blocks with feature name, icon, and description. Features are displayed in a responsive grid layout. Perfect for showcasing competitive advantages like 'Expert Medical Team', 'Advanced Technology', 'Patient-Centered Care', or '24/7 Availability'. Ideal for about pages or service overviews."
+
+# Definition of the settings
+settings:
+- label: "Title"
+  id: title
+  type: text
+  default: "Why Choose Our Healthcare Services"
+
+- label: "Body"
+  id: body
+  type: text
+  html: true
+  line_break: true
+  nb_rows: 5
+  default: "We combine medical expertise with compassionate care to deliver exceptional healthcare outcomes for our patients."
+
+# Definition of the blocks
+blocks:
+- name: "Feature Item"
+  type: feature_item
+  root: true
+  settings:
+  - label: "Feature Name"
+    id: name
+    type: text
+    default: "Feature Name"
+  - label: "Icon"
+    id: icon
+    type: icon
+    default: "ri-check-line"
+  - label: "Description"
+    id: description
+    type: text
+    html: true
+    line_break: true
+    nb_rows: 3
+    default: "Feature description highlighting our commitment to excellence."
+
+# Sample content
+sample:
+  settings:
+    title: "Why Choose Our Healthcare Services"
+    body: "We combine medical expertise with compassionate care to deliver exceptional healthcare outcomes for our patients."
+  blocks:
+  - type: feature_item
+    settings:
+      name: "Expert Medical Team"
+      icon: "ri-team-line"
+      description: "Board-certified physicians and experienced healthcare professionals dedicated to your wellbeing."
+  - type: feature_item
+    settings:
+      name: "Advanced Technology"
+      icon: "ri-microscope-line"
+      description: "State-of-the-art medical equipment and cutting-edge diagnostic tools for accurate results."
+  - type: feature_item
+    settings:
+      name: "Patient-Centered Care"
+      icon: "ri-heart-pulse-line"
+      description: "Personalized treatment plans tailored to your unique health needs and goals."
+  - type: feature_item
+    settings:
+      name: "Comprehensive Services"
+      icon: "ri-hospital-line"
+      description: "Full spectrum of medical services from preventive care to specialized treatments."
+  - type: feature_item
+    settings:
+      name: "Convenient Access"
+      icon: "ri-time-line"
+      description: "Flexible scheduling, telehealth options, and multiple locations for your convenience."
+  - type: feature_item
+    settings:
+      name: "Quality Assurance"
+      icon: "ri-shield-check-line"
+      description: "Accredited facilities meeting the highest standards of healthcare quality and safety."

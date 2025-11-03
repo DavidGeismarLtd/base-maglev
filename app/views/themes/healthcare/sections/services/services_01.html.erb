@@ -1,0 +1,36 @@
+<%= maglev_section.wrapper_tag.section class: 'bg-white py-16 lg:py-24' do %>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <%= maglev_section.setting_tag :title, html_tag: 'h2', class: 'text-3xl sm:text-4xl font-bold text-gray-900 mb-4' %>
+      <%= maglev_section.setting_tag :body, html_tag: 'p', class: 'text-lg text-gray-600 leading-relaxed' %>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <% maglev_section.blocks.each do |maglev_block| %>
+        <%= maglev_block.wrapper_tag.div class: 'group bg-white border border-gray-200 rounded-xl p-8 hover:shadow-xl hover:border-blue-300 transition-all duration-300' do %>
+          <!-- Icon -->
+          <div class="flex items-center justify-center w-16 h-16 bg-blue-100 rounded-lg mb-6 group-hover:bg-blue-600 transition-colors duration-300">
+            <i class="<%= maglev_block.settings.icon %> text-3xl text-blue-600 group-hover:text-white transition-colors duration-300"></i>
+          </div>
+
+          <!-- Service Name -->
+          <%= maglev_block.setting_tag :name, html_tag: 'h3', class: 'text-xl font-semibold text-gray-900 mb-3' %>
+
+          <!-- Description -->
+          <%= maglev_block.setting_tag :description, html_tag: 'p', class: 'text-gray-600 leading-relaxed' %>
+
+          <!-- Learn More Link -->
+          <% if maglev_block.settings.show_learn_more.true? %>
+            <div class="mt-6">
+              <%= maglev_block.setting_tag :learn_more_link, class: 'inline-flex items-center text-blue-600 font-medium hover:text-blue-700 transition-colors duration-200' do %>
+                <i class="ri-arrow-right-line ml-2"></i>
+              <% end %>
+            </div>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

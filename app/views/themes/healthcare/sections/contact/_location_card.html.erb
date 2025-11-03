@@ -1,0 +1,118 @@
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
+
+    <!-- Left: Image/Map -->
+    <div class="relative h-96 lg:h-auto">
+      <% if maglev_block.settings.location_image.present? %>
+        <%= maglev_block.setting_tag :location_image, class: 'w-full h-full object-cover' %>
+      <% elsif maglev_block.settings.map_url.present? %>
+        <iframe
+          src="<%= maglev_block.settings.map_url %>"
+          class="w-full h-full border-0"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      <% else %>
+        <div class="w-full h-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center">
+          <i class="ri-map-pin-line text-8xl text-blue-400"></i>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Right: Contact Info -->
+    <div class="p-8 lg:p-12">
+      <%= maglev_block.setting_tag :location_name, html_tag: 'h3', class: 'text-3xl font-bold text-gray-900 mb-6' %>
+
+      <!-- Contact Details -->
+      <div class="space-y-6 mb-8">
+        <!-- Address -->
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-primary bg-opacity-10 flex items-center justify-center flex-shrink-0">
+            <i class="ri-map-pin-line text-xl text-primary"></i>
+          </div>
+          <div>
+            <div class="font-semibold text-gray-900 mb-1">Address</div>
+            <%= maglev_block.setting_tag :address, html_tag: 'p', class: 'text-gray-600 whitespace-pre-line' %>
+          </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-primary bg-opacity-10 flex items-center justify-center flex-shrink-0">
+            <i class="ri-phone-line text-xl text-primary"></i>
+          </div>
+          <div>
+            <div class="font-semibold text-gray-900 mb-1">Phone</div>
+            <a href="tel:<%= maglev_block.settings.phone.to_s.gsub(/[^0-9]/, '') %>" class="text-primary hover:underline">
+              <%= maglev_block.settings.phone %>
+            </a>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <% if maglev_block.settings.email.present? %>
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-full bg-primary bg-opacity-10 flex items-center justify-center flex-shrink-0">
+              <i class="ri-mail-line text-xl text-primary"></i>
+            </div>
+            <div>
+              <div class="font-semibold text-gray-900 mb-1">Email</div>
+              <a href="mailto:<%= maglev_block.settings.email %>" class="text-primary hover:underline">
+                <%= maglev_block.settings.email %>
+              </a>
+            </div>
+          </div>
+        <% end %>
+
+        <!-- Hours -->
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-full bg-primary bg-opacity-10 flex items-center justify-center flex-shrink-0">
+            <i class="ri-time-line text-xl text-primary"></i>
+          </div>
+          <div>
+            <div class="font-semibold text-gray-900 mb-1">Hours</div>
+            <%= maglev_block.setting_tag :hours, html_tag: 'p', class: 'text-gray-600 whitespace-pre-line text-sm' %>
+          </div>
+        </div>
+
+        <!-- Emergency Hours -->
+        <% if maglev_block.settings.emergency_hours.present? %>
+          <div class="flex items-center gap-3 bg-red-50 border border-red-200 rounded-lg p-4">
+            <i class="ri-alarm-warning-line text-2xl text-red-600"></i>
+            <span class="font-semibold text-red-900"><%= maglev_block.settings.emergency_hours %></span>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Services -->
+
+      <% if maglev_block.children.present? %>
+        <div class="border-t border-gray-200 pt-6">
+          <div class="font-semibold text-gray-900 mb-3">Services Available</div>
+          <div class="flex flex-wrap gap-2">
+            <% maglev_block.children.each do |service_block| %>
+              <%= service_block.wrapper_tag.span class: 'inline-flex items-center gap-1 px-3 py-1 bg-blue-50 text-primary text-sm rounded-full' do %>
+                <i class="ri-check-line"></i>
+                <%= service_block.setting_tag :service_name %>
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+
+      <!-- CTA Buttons -->
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <a href="tel:<%= maglev_block.settings.phone.to_s.gsub(/[^0-9]/, '') %>" class="btn-primary text-center">
+          <i class="ri-phone-line mr-2"></i>
+          Call Now
+        </a>
+        <a href="#" class="btn-outline text-center">
+          <i class="ri-calendar-line mr-2"></i>
+          Book Appointment
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

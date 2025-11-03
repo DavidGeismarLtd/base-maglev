@@ -1,0 +1,73 @@
+<%= maglev_section.wrapper_tag.section class: 'bg-white py-16 lg:py-24' do %>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <%= maglev_section.setting_tag :title, html_tag: 'h2', class: 'text-3xl sm:text-4xl font-bold text-gray-900 mb-4' %>
+      <%= maglev_section.setting_tag :body, html_tag: 'p', class: 'text-lg text-gray-600 leading-relaxed' %>
+    </div>
+
+    <!-- Testimonials Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <% maglev_section.blocks.each do |maglev_block| %>
+        <% next if maglev_block.type != 'testimonial_item' %>
+        <%= maglev_block.wrapper_tag.div class: 'bg-gray-50 rounded-xl p-8 relative' do %>
+          <!-- Quote Icon -->
+          <div class="absolute top-6 right-6 text-blue-200">
+            <i class="ri-double-quotes-r text-5xl"></i>
+          </div>
+
+          <!-- Rating Stars -->
+          <div class="flex gap-1 mb-4">
+            <% rating = maglev_block.settings.rating.value.to_i %>
+            <% 5.times do |i| %>
+              <i class="ri-star-<%= i < rating ? 'fill' : 'line' %> text-yellow-400 text-lg"></i>
+            <% end %>
+          </div>
+
+          <!-- Testimonial Text -->
+          <%= maglev_block.setting_tag :testimonial, html_tag: 'p', class: 'text-gray-700 leading-relaxed mb-6 relative z-10' %>
+
+          <!-- Patient Info -->
+          <div class="flex items-center gap-4 pt-6 border-t border-gray-200">
+            <div class="flex-shrink-0">
+              <%= maglev_block.setting_tag :photo, class: 'w-12 h-12 rounded-full object-cover border-2 border-blue-200' %>
+            </div>
+            <div>
+              <%= maglev_block.setting_tag :name, html_tag: 'p', class: 'font-semibold text-gray-900' %>
+              <%= maglev_block.setting_tag :service, html_tag: 'p', class: 'text-sm text-gray-600' %>
+            </div>
+          </div>
+
+          <!-- Verified Badge -->
+          <% if maglev_block.settings.show_verified.true? %>
+            <div class="mt-4 flex items-center gap-2 text-sm text-green-600">
+              <i class="ri-checkbox-circle-fill"></i>
+              <span class="font-medium"><%= maglev_section.settings.verified_text %></span>
+            </div>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+
+    <!-- Trust Indicators -->
+    <% trust_stats = maglev_section.blocks.select { |b| b.type == 'trust_stat' } %>
+    <% if trust_stats.present? %>
+      <div class="mt-16 text-center">
+        <div class="inline-flex items-center gap-8 px-8 py-4 bg-blue-50 rounded-lg flex-wrap justify-center">
+          <% trust_stats.each_with_index do |maglev_block, index| %>
+            <%= maglev_block.wrapper_tag.div class: 'flex items-center gap-2' do %>
+              <i class="<%= maglev_block.settings.icon %> text-2xl <%= maglev_block.settings.icon.include?('star') ? 'text-yellow-400' : 'text-blue-600' %>"></i>
+              <div class="text-left">
+                <%= maglev_block.setting_tag :value, html_tag: 'p', class: 'text-2xl font-bold text-gray-900' %>
+                <%= maglev_block.setting_tag :label, html_tag: 'p', class: 'text-sm text-gray-600' %>
+              </div>
+            <% end %>
+            <% if index < trust_stats.count - 1 %>
+              <div class="h-12 w-px bg-gray-300"></div>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

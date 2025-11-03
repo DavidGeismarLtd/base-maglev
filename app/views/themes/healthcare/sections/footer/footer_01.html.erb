@@ -1,0 +1,99 @@
+<%
+  bg_class = case maglev_section.settings.background_color.value
+  when "Primary Color"
+    "bg-primary text-white"
+  when "Black"
+    "bg-black text-white"
+  when "Light Gray"
+    "bg-gray-100 text-gray-900"
+  else
+    "bg-gray-900 text-white"
+  end
+
+  text_muted_class = maglev_section.settings.background_color.value == "Light Gray" ? "text-gray-600" : "text-gray-300"
+  border_class = maglev_section.settings.background_color.value == "Light Gray" ? "border-gray-300" : "border-gray-800"
+  accent_class = maglev_section.settings.background_color.value == "Light Gray" ? "text-primary" : "text-blue-400"
+%>
+
+<%= maglev_section.wrapper_tag.footer class: bg_class do %>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+      <!-- Contact Information -->
+      <div>
+        <%= maglev_section.setting_tag :contact_title, html_tag: 'h3', class: 'text-lg font-semibold mb-4' %>
+        <div class="space-y-3 <%= text_muted_class %>">
+          <div class="flex items-start">
+            <i class="ri-map-pin-line <%= accent_class %> mt-1 mr-3"></i>
+            <%= maglev_section.setting_tag :address, html_tag: 'p', class: 'text-sm' %>
+          </div>
+          <div class="flex items-center">
+            <i class="ri-phone-line <%= accent_class %> mr-3"></i>
+            <%= maglev_section.setting_tag :phone, html_tag: 'p', class: 'text-sm' %>
+          </div>
+          <div class="flex items-center">
+            <i class="ri-mail-line <%= accent_class %> mr-3"></i>
+            <%= maglev_section.setting_tag :email, html_tag: 'p', class: 'text-sm' %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <% link_groups = maglev_section.blocks.select { |b| b.type == 'link_group' } %>
+      <% link_groups.each do |link_group| %>
+        <%= link_group.wrapper_tag.div do %>
+          <%= link_group.setting_tag :title, html_tag: 'h3', class: 'text-lg font-semibold mb-4' %>
+          <% if link_group.children.present? %>
+            <ul class="space-y-2 <%= text_muted_class %>">
+              <% link_group.children.each do |link_item| %>
+                <%= link_item.wrapper_tag.li do %>
+                  <%= link_item.setting_tag :link, class: "text-sm hover:#{accent_class.gsub('text-', '')} transition-colors duration-200" %>
+                <% end %>
+              <% end %>
+            </ul>
+          <% end %>
+        <% end %>
+      <% end %>
+
+      <!-- Hours & Emergency -->
+      <% hours_groups = maglev_section.blocks.select { |b| b.type == 'hours_group' } %>
+      <% hours_groups.each do |hours_group| %>
+        <%= hours_group.wrapper_tag.div do %>
+          <%= hours_group.setting_tag :title, html_tag: 'h3', class: 'text-lg font-semibold mb-4' %>
+          <% if hours_group.children.present? %>
+            <div class="space-y-2 <%= text_muted_class %> text-sm">
+              <% hours_group.children.each do |hours_item| %>
+                <%= hours_item.wrapper_tag.div do %>
+                  <% if hours_item.settings.is_emergency.true? %>
+                    <p class="mt-4 text-red-400 font-semibold">
+                      <i class="ri-alarm-warning-line mr-2"></i><%= hours_item.settings.days %>: <%= hours_item.settings.hours %>
+                    </p>
+                  <% else %>
+                    <p><%= hours_item.settings.days %>: <%= hours_item.settings.hours %></p>
+                  <% end %>
+                <% end %>
+              <% end %>
+            </div>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="border-t <%= border_class %> pt-8 mt-8">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <%= maglev_section.setting_tag :copyright, html_tag: 'p', class: "text-sm #{text_muted_class}" %>
+
+        <% legal_links = maglev_section.blocks.select { |b| b.type == 'legal_link' } %>
+        <% if legal_links.present? %>
+          <div class="flex space-x-6 mt-4 md:mt-0">
+            <% legal_links.each do |legal_link| %>
+              <%= legal_link.wrapper_tag.div do %>
+                <%= legal_link.setting_tag :link, class: "#{text_muted_class} hover:#{accent_class.gsub('text-', '')} transition-colors duration-200" %>
+              <% end %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>

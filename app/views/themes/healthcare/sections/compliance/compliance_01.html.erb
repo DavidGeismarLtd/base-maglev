@@ -1,0 +1,51 @@
+<%= maglev_section.wrapper_tag.div class: "bg-white py-20" do %>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <%= maglev_section.setting_tag :title, html_tag: 'h2', class: 'text-4xl font-bold text-gray-900 mb-4' %>
+      <%= maglev_section.setting_tag :subtitle, html_tag: 'p', class: 'text-xl text-gray-600' %>
+    </div>
+
+    <!-- Certifications Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% maglev_section.blocks.each do |maglev_block| %>
+        <%= maglev_block.wrapper_tag.div class: 'bg-white border-2 border-primary border-opacity-30 rounded-xl p-6 hover:border-opacity-100 hover:shadow-xl transition-all duration-200' do %>
+
+          <!-- Badge/Icon -->
+          <div class="flex items-center justify-center mb-6">
+            <% if maglev_block.settings.badge_image.present? %>
+              <%= maglev_block.setting_tag :badge_image, class: 'h-24 w-auto object-contain' %>
+            <% else %>
+              <div class="w-24 h-24 rounded-full bg-primary bg-opacity-10 flex items-center justify-center">
+                <i class="<%= maglev_block.settings.icon %> text-5xl text-primary"></i>
+              </div>
+            <% end %>
+          </div>
+
+          <!-- Content -->
+          <div class="text-center">
+            <%= maglev_block.setting_tag :cert_name, html_tag: 'h3', class: 'text-xl font-bold text-gray-900 mb-2' %>
+            <%= maglev_block.setting_tag :issuing_body, html_tag: 'p', class: 'text-sm text-gray-600 mb-3' %>
+            <%= maglev_block.setting_tag :description, html_tag: 'p', class: 'text-sm text-gray-500 mb-4' %>
+
+            <% if maglev_section.settings.show_valid_until.true? && maglev_block.settings.valid_until.present? %>
+              <div class="inline-flex items-center gap-2 text-xs font-medium text-primary bg-blue-50 px-3 py-1 rounded-full">
+                <i class="ri-calendar-check-line"></i>
+                Valid until <%= maglev_block.settings.valid_until %>
+              </div>
+            <% end %>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+
+    <!-- Trust Statement -->
+    <% if maglev_section.settings.trust_statement.present? %>
+      <div class="mt-12 text-center p-8 bg-light rounded-xl border border-gray-200">
+        <i class="ri-shield-check-line text-4xl text-primary mb-3"></i>
+        <%= maglev_section.setting_tag :trust_statement, html_tag: 'p', class: 'text-gray-700 max-w-2xl mx-auto' %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

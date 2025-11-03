@@ -1,0 +1,115 @@
+# Healthcare Services Section
+name: "Medical Services Grid"
+
+category: services
+
+description: "A services showcase section for displaying medical services and specialties. Features section title and subtitle. Includes repeatable service item blocks with icon, service name, description, and optional 'Learn More' link. Services are displayed in a responsive grid layout (1-3 columns). Ideal for presenting primary care services, specialties, treatment options, or medical departments on healthcare websites."
+
+# Definition of the settings
+settings:
+- label: "Title"
+  id: title
+  type: text
+  default: "Our Medical Services"
+
+- label: "Body"
+  id: body
+  type: text
+  html: true
+  line_break: true
+  nb_rows: 5
+  default: "Comprehensive healthcare solutions delivered by experienced professionals using state-of-the-art equipment and evidence-based practices."
+
+# Definition of the blocks
+blocks:
+- name: "Service Item"
+  type: service_item
+  root: true
+  settings:
+  - label: "Service Name"
+    id: name
+    type: text
+    default: "Medical Service"
+  - label: "Icon"
+    id: icon
+    type: icon
+    default: "ri-stethoscope-line"
+  - label: "Description"
+    id: description
+    type: text
+    html: true
+    line_break: true
+    nb_rows: 3
+    default: "Professional medical care with expertise and compassion."
+  - label: "Learn More Link"
+    id: learn_more_link
+    type: link
+    with_text: true
+    default:
+      text: "Learn more"
+      href: "#"
+  - label: "Show Learn More"
+    id: show_learn_more
+    type: checkbox
+    default: true
+
+# Sample content
+sample:
+  settings:
+    title: "Our Medical Services"
+    body: "Comprehensive healthcare solutions delivered by experienced professionals using state-of-the-art equipment and evidence-based practices."
+  blocks:
+  - type: service_item
+    settings:
+      name: "Primary Care"
+      icon: "ri-stethoscope-line"
+      description: "Comprehensive primary care services for patients of all ages, focusing on preventive care and wellness."
+      learn_more_link:
+        text: "Learn more"
+        href: "#primary-care"
+      show_learn_more: true
+  - type: service_item
+    settings:
+      name: "Specialized Treatment"
+      icon: "ri-hospital-line"
+      description: "Advanced specialized care with cutting-edge medical technology and expert physicians."
+      learn_more_link:
+        text: "Learn more"
+        href: "#specialized"
+      show_learn_more: true
+  - type: service_item
+    settings:
+      name: "Emergency Services"
+      icon: "ri-first-aid-kit-line"
+      description: "24/7 emergency care with rapid response times and experienced emergency medicine specialists."
+      learn_more_link:
+        text: "Learn more"
+        href: "#emergency"
+      show_learn_more: true
+  - type: service_item
+    settings:
+      name: "Diagnostic Imaging"
+      icon: "ri-microscope-line"
+      description: "State-of-the-art diagnostic imaging services including X-ray, MRI, CT scans, and ultrasound."
+      learn_more_link:
+        text: "Learn more"
+        href: "#imaging"
+      show_learn_more: true
+  - type: service_item
+    settings:
+      name: "Laboratory Services"
+      icon: "ri-test-tube-line"
+      description: "Comprehensive laboratory testing with accurate results and quick turnaround times."
+      learn_more_link:
+        text: "Learn more"
+        href: "#lab"
+      show_learn_more: true
+  - type: service_item
+    settings:
+      name: "Preventive Care"
+      icon: "ri-shield-cross-line"
+      description: "Proactive health screenings and preventive care programs to maintain optimal health."
+      learn_more_link:
+        text: "Learn more"
+        href: "#preventive"
+      show_learn_more: true

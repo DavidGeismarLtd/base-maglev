@@ -1,0 +1,71 @@
+<%= maglev_section.wrapper_tag.div class: "bg-light py-20" do %>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <%= maglev_section.setting_tag :title, html_tag: 'h2', class: 'text-4xl font-bold text-gray-900 mb-4' %>
+      <%= maglev_section.setting_tag :subtitle, html_tag: 'p', class: 'text-xl text-gray-600' %>
+    </div>
+
+    <!-- Comparison Table -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <% maglev_section.blocks.each do |maglev_block| %>
+        <%
+          is_featured = maglev_block.settings.is_featured.true?
+          card_class = is_featured ? "border-primary shadow-2xl scale-105 z-10" : "border-gray-200 shadow-lg"
+          badge_class = is_featured ? "bg-primary text-white" : "bg-gray-100 text-gray-700"
+        %>
+
+        <%= maglev_block.wrapper_tag.div class: "relative bg-white rounded-2xl border-2 #{card_class} p-8 transition-all duration-200 hover:shadow-xl" do %>
+          <!-- Featured Badge -->
+          <% if is_featured %>
+            <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+              <span class="inline-block bg-primary text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wide">
+                Most Popular
+              </span>
+            </div>
+          <% end %>
+
+          <!-- Package Header -->
+          <div class="text-center mb-8">
+            <%= maglev_block.setting_tag :package_name, html_tag: 'h3', class: 'text-2xl font-bold text-gray-900 mb-2' %>
+
+            <div class="flex items-baseline justify-center gap-1 mb-3">
+              <%= maglev_block.setting_tag :price, html_tag: 'span', class: 'text-5xl font-bold text-primary' %>
+              <%= maglev_block.setting_tag :price_period, html_tag: 'span', class: 'text-gray-500 text-lg' %>
+            </div>
+
+            <%= maglev_block.setting_tag :description, html_tag: 'p', class: 'text-gray-600 text-sm' %>
+          </div>
+
+          <!-- Features List -->
+          <ul class="space-y-4 mb-8">
+            <% if maglev_block.children.present? %>
+              <% maglev_block.children.each do |feature_block| %>
+                <%= feature_block.wrapper_tag.li class: "flex items-start gap-3" do %>
+                  <% if feature_block.settings.is_included.true? %>
+                    <i class="ri-checkbox-circle-fill text-xl text-green-500 flex-shrink-0 mt-0.5"></i>
+                  <% else %>
+                    <i class="ri-close-circle-line text-xl text-gray-300 flex-shrink-0 mt-0.5"></i>
+                  <% end %>
+                  <%= feature_block.setting_tag :feature_text, html_tag: 'span', class: "text-gray-700 #{feature_block.settings.is_included.true? ? '' : 'text-gray-400 line-through'}" %>
+                <% end %>
+              <% end %>
+            <% end %>
+          </ul>
+
+          <!-- CTA Button -->
+          <%= maglev_block.setting_tag :cta_button, class: "#{is_featured ? 'btn-primary' : 'btn-outline'} w-full text-center block" %>
+        <% end %>
+      <% end %>
+    </div>
+
+    <!-- Additional Info -->
+    <div class="mt-12 text-center">
+      <p class="text-gray-600 text-sm">
+        <i class="ri-shield-check-line text-primary"></i>
+        All packages include HIPAA-compliant care and 24/7 emergency support
+      </p>
+    </div>
+  </div>
+<% end %>

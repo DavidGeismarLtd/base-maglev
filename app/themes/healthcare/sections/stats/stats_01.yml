@@ -1,0 +1,52 @@
+name: KPI Stats Band
+category: stats
+
+description: "A statistics showcase section for displaying key healthcare metrics and achievements. Features optional section title with show/hide toggle. Includes repeatable stat item blocks with value (e.g., '500+'), label (e.g., 'Bed Capacity'), icon, and optional description. Supports three background styles: White, Light Gray, or Primary Color. Stats are displayed in a responsive grid layout. Perfect for highlighting hospital capacity, patient satisfaction rates, years of experience, or number of specialists."
+
+settings:
+  - label: "Background Style"
+    id: background_style
+    type: select
+    select_options:
+      - label: "White"
+        value: "White"
+      - label: "Light Gray"
+        value: "Light Gray"
+      - label: "Primary Color"
+        value: "Primary Color"
+      - label: "Gradient"
+        value: "Gradient"
+    default: "Light Gray"
+
+  - label: "Title"
+    id: title
+    type: text
+    default: "Healthcare Excellence by the Numbers"
+
+  - label: "Show Title"
+    id: show_title
+    type: checkbox
+    default: false
+
+blocks:
+  - type: stat_item
+    settings:
+      - label: "Value"
+        id: value
+        type: text
+        default: "500+"
+
+      - label: "Label"
+        id: label
+        type: text
+        default: "Bed Capacity"
+
+      - label: "Icon"
+        id: icon
+        type: icon
+        default: "ri-hotel-bed-line"
+
+      - label: "Description"
+        id: description
+        type: text
+        default: "State-of-the-art patient rooms"

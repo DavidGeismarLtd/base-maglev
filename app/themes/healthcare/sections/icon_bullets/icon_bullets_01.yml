@@ -1,0 +1,50 @@
+name: Icon Bullets
+category: icon_bullets
+
+description: "A feature showcase section with icon-based bullet points. Features section title and subtitle. Includes repeatable bullet item blocks with title, description, icon, and optional highlight value (e.g., '3.0T' for MRI strength, '64' for CT slices). Supports three layout styles: Grid (cards), List (horizontal rows), or Centered (stacked center-aligned). Perfect for highlighting medical equipment specifications, facility features, or service benefits with visual icons and technical details."
+
+settings:
+  - label: "Title"
+    id: title
+    type: text
+    default: "State-of-the-Art Equipment"
+
+  - label: "Subtitle"
+    id: subtitle
+    type: text
+    default: "Advanced technology for accurate diagnostics"
+
+  - label: "Layout Style"
+    id: layout_style
+    type: select
+    select_options:
+      - label: "Grid"
+        value: "Grid"
+      - label: "List"
+        value: "List"
+      - label: "Horizontal"
+        value: "Horizontal"
+    default: "Grid"
+
+blocks:
+  - type: bullet_item
+    settings:
+      - label: "Title"
+        id: title
+        type: text
+        default: "3.0 Tesla MRI"
+
+      - label: "Description"
+        id: description
+        type: text
+        default: "High-field strength for superior image quality and faster scan times"
+
+      - label: "Icon"
+        id: icon
+        type: icon
+        default: "ri-scan-line"
+
+      - label: "Highlight Value"
+        id: highlight_value
+        type: text
+        default: "3.0T"

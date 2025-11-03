@@ -1,0 +1,44 @@
+<%= maglev_section.wrapper_tag.div class: "bg-light py-20" do %>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <%= maglev_section.setting_tag :title, html_tag: 'h2', class: 'text-4xl font-bold text-gray-900 mb-4' %>
+      <%= maglev_section.setting_tag :subtitle, html_tag: 'p', class: 'text-xl text-gray-600' %>
+    </div>
+
+    <% if maglev_section.blocks.length > 1 %>
+      <div data-controller="tabs">
+        <!-- Tabs Navigation -->
+        <div class="flex flex-wrap justify-center gap-2 mb-12" role="tablist">
+          <% maglev_section.blocks.each_with_index do |maglev_block, index| %>
+            <button
+              data-tabs-target="tab"
+              data-action="click->tabs#select"
+              role="tab"
+              aria-selected="<%= index == 0 ? 'true' : 'false' %>"
+              class="px-6 py-3 rounded-lg font-semibold transition-all duration-200 <%= index == 0 ? 'bg-primary text-white' : 'bg-white text-gray-700 hover:bg-gray-100' %>">
+              <%= maglev_block.settings.location_name %>
+            </button>
+          <% end %>
+        </div>
+
+        <!-- Location Content -->
+        <% maglev_section.blocks.each_with_index do |maglev_block, index| %>
+          <%= maglev_block.wrapper_tag.div data: { tabs_target: 'panel' }, role: 'tabpanel', aria: { hidden: (index == 0 ? 'false' : 'true') }, class: (index == 0 ? '' : 'hidden') do %>
+            <%= render partial: 'themes/healthcare/sections/contact/location_card', locals: { maglev_block: maglev_block } %>
+          <% end %>
+        <% end %>
+      </div>
+
+    <% else %>
+      <!-- Single Location -->
+      <% maglev_section.blocks.each do |maglev_block| %>
+        <%= maglev_block.wrapper_tag.div do %>
+          <%= render partial: 'themes/healthcare/sections/contact/location_card', locals: { maglev_block: maglev_block } %>
+        <% end %>
+      <% end %>
+    <% end %>
+
+  </div>
+<% end %>

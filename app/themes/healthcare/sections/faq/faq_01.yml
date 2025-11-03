@@ -1,0 +1,101 @@
+name: FAQs
+category: faq
+
+description: "A frequently asked questions section with multiple layout options. Features section title and subtitle. Includes repeatable FAQ item blocks with question, answer, and icon. Supports three layout styles: Accordion (expandable/collapsible with Stimulus controller), Two Column (side-by-side Q&A), and Cards (boxed Q&A items). Optional contact CTA at the bottom with customizable text and button. Ideal for addressing common patient questions about insurance, appointments, services, and policies."
+
+settings:
+  - label: "Title"
+    id: title
+    type: text
+    default: "Frequently Asked Questions"
+
+  - label: "Subtitle"
+    id: subtitle
+    type: text
+    default: "Everything you need to know about our services"
+
+  - label: "Layout Style"
+    id: layout_style
+    type: select
+    select_options:
+      - label: "Accordion"
+        value: "Accordion"
+      - label: "Two Column"
+        value: "Two Column"
+      - label: "Cards"
+        value: "Cards"
+    default: "Accordion"
+
+  - label: "Show Contact CTA"
+    id: show_cta
+    type: checkbox
+    default: true
+
+  - label: "CTA Text"
+    id: cta_text
+    type: text
+    default: "Still have questions?"
+
+  - label: "CTA Button Text"
+    id: cta_button_text
+    type: text
+    default: "Contact Our Team"
+
+  - label: "CTA Button Link"
+    id: cta_button_link
+    type: text
+    default: "#contact"
+
+blocks:
+  - name: "FAQ Item"
+    type: faq_item
+    root: true
+    settings:
+      - label: "Question"
+        id: question
+        type: text
+        default: "What insurance plans do you accept?"
+
+      - label: "Answer"
+        id: answer
+        type: text
+        html: true
+        nb_rows: 4
+        default: "We accept most major insurance plans including Medicare, Medicaid, and private insurers. Please contact our billing department to verify your specific coverage."
+
+      - label: "Icon"
+        id: icon
+        type: text
+        default: "ri-question-line"
+
+# Sample content
+sample:
+  settings:
+    title: "Frequently Asked Questions"
+    subtitle: "Everything you need to know about our services"
+    layout_style: "Accordion"
+    show_cta: true
+    cta_text: "Still have questions?"
+    cta_button_text: "Contact Our Team"
+    cta_button_link: "#contact"
+  blocks:
+    - type: faq_item
+      settings:
+        question: "What insurance plans do you accept?"
+        answer: "We accept most major insurance plans including Medicare, Medicaid, and private insurers. Please contact our billing department to verify your specific coverage."
+        icon: "ri-question-line"
+    - type: faq_item
+      settings:
+        question: "How do I schedule an appointment?"
+        answer: "You can schedule an appointment by calling our office, using our online booking system, or visiting us in person. We offer same-day appointments for urgent care needs."
+        icon: "ri-calendar-line"
+    - type: faq_item
+      settings:
+        question: "What should I bring to my first visit?"
+        answer: "Please bring a valid ID, insurance card, list of current medications, and any relevant medical records. Arrive 15 minutes early to complete paperwork."
+        icon: "ri-file-list-line"
+    - type: faq_item
+      settings:
+        question: "Do you offer telehealth services?"
+        answer: "Yes, we offer secure telehealth consultations for many types of appointments. Ask our staff if your visit qualifies for a virtual appointment."
+        icon: "ri-video-line"

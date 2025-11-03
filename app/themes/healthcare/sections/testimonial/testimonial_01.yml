@@ -1,0 +1,137 @@
+# Healthcare Testimonials - Patient Reviews
+name: "Patient Testimonials"
+
+category: testimonial
+
+description: "A testimonials section for displaying patient reviews and trust indicators. Features section title and body text with customizable verified badge text. Includes two types of blocks: testimonial items (with patient name, photo, service type, star rating, testimonial text, and optional verified badge) and trust stats (displaying metrics like '4.9/5 Average Rating' or '10,000+ Patients Served'). Perfect for building credibility and showcasing patient satisfaction on healthcare websites."
+
+display_during_style_settings_configuration: true
+
+# Definition of the settings
+settings:
+- label: "Title"
+  id: title
+  type: text
+  default: "What Our Patients Say"
+
+- label: "Body"
+  id: body
+  type: text
+  html: true
+  line_break: true
+  nb_rows: 3
+  default: "Real experiences from real patients who have trusted us with their healthcare."
+
+- label: "Verified Badge Text"
+  id: verified_text
+  type: text
+  default: "Verified Patient"
+
+# Definition of the blocks
+blocks:
+- name: "Testimonial Item"
+  type: testimonial_item
+  root: true
+  settings:
+  - label: "Patient Name"
+    id: name
+    type: text
+    default: "Patient Name"
+  - label: "Treatment/Service"
+    id: service
+    type: text
+    default: "Primary Care"
+  - label: "Rating (1-5)"
+    id: rating
+    type: select
+    select_options:
+      - label: "5 Stars"
+        value: "5"
+      - label: "4 Stars"
+        value: "4"
+      - label: "3 Stars"
+        value: "3"
+      - label: "2 Stars"
+        value: "2"
+      - label: "1 Star"
+        value: "1"
+    default: "5"
+  - label: "Testimonial"
+    id: testimonial
+    type: text
+    html: true
+    line_break: true
+    nb_rows: 4
+    default: "The care I received was exceptional. The medical team was professional, compassionate, and truly listened to my concerns."
+  - label: "Patient Photo"
+    id: photo
+    type: image
+    default: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop"
+  - label: "Show Verified Badge"
+    id: show_verified
+    type: checkbox
+    default: true
+
+- name: "Trust Stat"
+  type: trust_stat
+  root: true
+  settings:
+  - label: "Icon"
+    id: icon
+    type: text
+    default: "ri-star-fill"
+  - label: "Value"
+    id: value
+    type: text
+    default: "4.9/5"
+  - label: "Label"
+    id: label
+    type: text
+    default: "Average Rating"
+
+# Sample content
+sample:
+  settings:
+    title: "What Our Patients Say"
+    body: "Real experiences from real patients who have trusted us with their healthcare."
+    verified_text: "Verified Patient"
+  blocks:
+  - type: testimonial_item
+    settings:
+      name: "Sarah Johnson"
+      service: "Primary Care"
+      rating: "5"
+      testimonial: "The care I received was exceptional. The medical team was professional, compassionate, and truly listened to my concerns. I felt valued as a patient from the moment I walked in."
+      photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop"
+      show_verified: true
+  - type: testimonial_item
+    settings:
+      name: "Michael Chen"
+      service: "Specialized Treatment"
+      rating: "5"
+      testimonial: "Outstanding medical expertise combined with genuine care. The doctors took time to explain everything clearly and made sure I understood my treatment options."
+      photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop"
+      show_verified: true
+  - type: testimonial_item
+    settings:
+      name: "Emily Rodriguez"
+      service: "Preventive Care"
+      rating: "5"
+      testimonial: "I appreciate the focus on preventive care and wellness. The team helped me develop a comprehensive health plan that fits my lifestyle and goals."
+      photo: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop"
+      show_verified: true
+  - type: trust_stat
+    settings:
+      icon: "ri-star-fill"
+      value: "4.9/5"
+      label: "Average Rating"
+  - type: trust_stat
+    settings:
+      icon: "ri-user-heart-fill"
+      value: "10,000+"
+      label: "Patients Served"
+  - type: trust_stat
+    settings:
+      icon: "ri-award-fill"
+      value: "25+"
+      label: "Years Experience"

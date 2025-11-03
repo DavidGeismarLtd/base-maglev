@@ -1,0 +1,108 @@
+# Healthcare Navigation - Clean and Professional
+name: "Professional Navigation"
+
+category: nav
+
+description: "A professional, responsive navigation bar for healthcare websites. Features an optional logo image with alt text, collapsible mobile menu, and two types of nested blocks: link groups (containing navigation links) and button groups (containing CTA buttons with primary/secondary styling). Includes sticky header behavior and mobile hamburger menu. Supports hierarchical menu structure with parent link groups and child link items."
+
+display_during_style_settings_configuration: true
+
+singleton: true
+insert_at: top
+
+# Definition of the settings
+settings:
+- label: "Logo"
+  id: logo
+  type: image
+
+- label: "Logo Alt Text"
+  id: logo_alt
+  type: text
+  default: "Healthcare Logo"
+
+# Definition of the blocks
+blocks:
+- name: "Links"
+  type: link_group
+  root: true
+  accept: ['link_item']
+  limit: 1
+  settings: []
+
+- name: "Link"
+  type: link_item
+  root: false
+  settings:
+  - label: "Link"
+    id: link
+    type: link
+    with_text: true
+    default:
+      text: "Link"
+      href: "#"
+
+- name: "Buttons"
+  type: button_group
+  root: true
+  accept: ['button_item']
+  limit: 1
+  settings: []
+
+- name: "Button"
+  type: button_item
+  root: false
+  settings:
+  - label: "Button"
+    id: button
+    type: link
+    with_text: true
+    default:
+      text: "Book Appointment"
+      href: "#"
+  - label: "Primary style"
+    id: is_primary
+    type: checkbox
+    default: true
+
+blocks_label: "Navigation"
+blocks_presentation: "tree"
+
+# Sample content
+sample:
+  settings:
+    logo: "https://api.logoipsum.com/logo-1.svg"
+    logo_alt: "Healthcare Professional"
+  blocks:
+  - type: link_group
+    settings: []
+    children:
+    - type: link_item
+      settings:
+        link:
+          text: "Services"
+          href: "#services"
+    - type: link_item
+      settings:
+        link:
+          text: "About"
+          href: "#about"
+    - type: link_item
+      settings:
+        link:
+          text: "Team"
+          href: "#team"
+    - type: link_item
+      settings:
+        link:
+          text: "Contact"
+          href: "#contact"
+  - type: button_group
+    settings: []
+    children:
+    - type: button_item
+      settings:
+        button:
+          text: "Book Appointment"
+          href: "#appointment"
+        is_primary: true

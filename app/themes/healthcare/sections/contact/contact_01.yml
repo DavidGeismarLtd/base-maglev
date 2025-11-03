@@ -1,0 +1,121 @@
+name: Contact & Locations
+category: contact
+
+description: "A contact section for displaying multiple healthcare facility locations with detailed information. Features section title and subtitle. Includes location blocks with nested service item children. Each location displays: name, address, phone, email, hours, emergency hours, optional location image, optional map embed, and a list of available services as child blocks. Supports tabbed navigation when multiple locations are present, or single location display. Perfect for multi-location medical practices or hospital systems."
+
+settings:
+  - label: "Title"
+    id: title
+    type: text
+    default: "Our Locations"
+
+  - label: "Subtitle"
+    id: subtitle
+    type: text
+    default: "Find the facility nearest to you"
+
+blocks:
+  - name: "Location"
+    type: location_item
+    root: true
+    accept: ['service_item']
+    settings:
+      - label: "Location Name"
+        id: location_name
+        type: text
+        default: "Main Campus"
+
+      - label: "Address"
+        id: address
+        type: text
+        html: true
+        nb_rows: 3
+        default: "123 Medical Center Drive<br>City, State 12345"
+
+      - label: "Phone"
+        id: phone
+        type: text
+        default: "(555) 123-4567"
+
+      - label: "Email"
+        id: email
+        type: text
+        default: "info@hospital.com"
+
+      - label: "Hours"
+        id: hours
+        type: text
+        html: true
+        nb_rows: 3
+        default: "Mon-Fri: 8:00 AM - 8:00 PM<br>Sat-Sun: 9:00 AM - 5:00 PM"
+
+      - label: "Emergency Hours"
+        id: emergency_hours
+        type: text
+        default: "24/7 Emergency Services"
+
+      - label: "Map Embed URL"
+        id: map_url
+        type: text
+        default: ""
+
+      - label: "Location Image"
+        id: location_image
+        type: image
+
+  - name: "Service"
+    type: service_item
+    root: false
+    settings:
+      - label: "Service Name"
+        id: service_name
+        type: text
+        default: "Emergency Care"
+
+blocks_label: "Locations"
+blocks_presentation: "tree"
+
+# Sample content
+sample:
+  settings:
+    title: "Our Locations"
+    subtitle: "Find the facility nearest to you"
+  blocks:
+    - type: location_item
+      settings:
+        location_name: "Main Campus"
+        address: "123 Medical Center Drive<br>City, State 12345"
+        phone: "(555) 123-4567"
+        email: "info@hospital.com"
+        hours: "Mon-Fri: 8:00 AM - 8:00 PM<br>Sat-Sun: 9:00 AM - 5:00 PM"
+        emergency_hours: "24/7 Emergency Services"
+        map_url: ""
+      children:
+        - type: service_item
+          settings:
+            service_name: "Emergency Care"
+        - type: service_item
+          settings:
+            service_name: "Outpatient Services"
+        - type: service_item
+          settings:
+            service_name: "Diagnostic Imaging"
+    - type: location_item
+      settings:
+        location_name: "North Clinic"
+        address: "456 Healthcare Blvd<br>City, State 12346"
+        phone: "(555) 123-4568"
+        email: "north@hospital.com"
+        hours: "Mon-Fri: 9:00 AM - 6:00 PM<br>Sat: 10:00 AM - 4:00 PM"
+        emergency_hours: "Urgent Care Available"
+        map_url: ""
+      children:
+        - type: service_item
+          settings:
+            service_name: "Primary Care"
+        - type: service_item
+          settings:
+            service_name: "Pediatrics"
+        - type: service_item
+          settings:
+            service_name: "Lab Services"

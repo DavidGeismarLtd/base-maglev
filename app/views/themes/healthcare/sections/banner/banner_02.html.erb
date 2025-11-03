@@ -1,0 +1,61 @@
+<%= maglev_section.wrapper_tag.section class: 'bg-white overflow-hidden' do %>
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <!-- Content Side -->
+      <div class="px-4 sm:px-6 lg:px-8 py-16 lg:py-24 order-2 lg:order-1">
+        <!-- Title -->
+        <h1 class="text-4xl sm:text-5xl font-bold text-gray-900 leading-tight">
+          <%= maglev_section.setting_tag :title %>
+        </h1>
+
+        <%= maglev_section.setting_tag :subtitle, html_tag: 'p', class: 'text-2xl text-blue-600 font-semibold mt-3' %>
+
+        <!-- Body -->
+        <%= maglev_section.setting_tag :body, html_tag: 'p', class: 'mt-6 text-lg text-gray-600 leading-relaxed' %>
+
+        <!-- CTAs -->
+        <div class="mt-10 flex flex-col sm:flex-row gap-4">
+          <%= maglev_section.setting_tag :primary_cta, class: "btn-primary px-8 py-4 text-base shadow-lg hover:shadow-xl" if maglev_section.settings.show_primary_cta.true? %>
+
+          <%= maglev_section.setting_tag :secondary_cta, class: "btn-secondary px-8 py-4 text-base" if maglev_section.settings.show_secondary_cta.true? %>
+        </div>
+
+        <!-- Credentials -->
+        <% credential_stats = maglev_section.blocks.select { |b| b.type == 'credential_stat' } %>
+        <% if credential_stats.present? %>
+          <div class="mt-12 grid grid-cols-<%= [credential_stats.count, 3].min %> gap-6">
+            <% credential_stats.each do |maglev_block| %>
+              <%= maglev_block.wrapper_tag.div class: 'text-center' do %>
+                <%= maglev_block.setting_tag :value, html_tag: 'p', class: 'text-3xl font-bold text-blue-600' %>
+                <%= maglev_block.setting_tag :label, html_tag: 'p', class: 'text-sm text-gray-600 mt-1' %>
+              <% end %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Image Side -->
+      <div class="relative order-1 lg:order-2 h-96 lg:h-full min-h-[500px]">
+        <%= maglev_section.setting_tag :team_image, class: 'absolute inset-0 w-full h-full object-cover' %>
+
+        <!-- Overlay with gradient -->
+        <div class="absolute inset-0 bg-gradient-to-r from-white/80 via-white/40 to-transparent lg:from-transparent"></div>
+
+        <!-- Accreditation Badges -->
+        <% accreditation_badges = maglev_section.blocks.select { |b| b.type == 'accreditation_badge' } %>
+        <% if accreditation_badges.present? %>
+          <div class="absolute bottom-8 left-8 right-8 bg-white/95 backdrop-blur-sm rounded-lg p-6 shadow-xl">
+            <div class="flex items-center justify-around gap-4">
+              <% accreditation_badges.each do |maglev_block| %>
+                <%= maglev_block.wrapper_tag.div class: 'flex flex-col items-center' do %>
+                  <i class="<%= maglev_block.settings.icon %> text-3xl <%= maglev_block.settings.icon_color.value %> mb-2"></i>
+                  <%= maglev_block.setting_tag :label, html_tag: 'p', class: 'text-xs font-semibold text-gray-700' %>
+                <% end %>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>

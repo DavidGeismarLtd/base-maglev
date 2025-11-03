@@ -1,0 +1,192 @@
+# Healthcare Footer - Professional
+name: "Professional Footer"
+
+category: footer
+
+description: "A comprehensive footer section for healthcare websites with multiple column layouts. Features logo, tagline, copyright text, and social media links. Includes three types of nested blocks: link groups (containing footer navigation links), hours groups (containing operating hours with day/time pairs), and legal links (privacy policy, terms, etc.). Supports 2, 3, or 4 column layouts. Perfect for displaying practice information, quick links, office hours, and legal information."
+
+display_during_style_settings_configuration: true
+
+singleton: true
+insert_at: bottom
+
+# Definition of the settings
+settings:
+- label: "Background Color"
+  id: background_color
+  type: select
+  select_options:
+    - label: "Dark Gray"
+      value: "Dark Gray"
+    - label: "Primary Color"
+      value: "Primary Color"
+    - label: "Black"
+      value: "Black"
+    - label: "Light Gray"
+      value: "Light Gray"
+  default: "Dark Gray"
+
+- label: "Contact Section Title"
+  id: contact_title
+  type: text
+  default: "Contact Us"
+
+- label: "Copyright Text"
+  id: copyright
+  type: text
+  default: "© 2025 Healthcare Professional. All rights reserved."
+
+- label: "Address"
+  id: address
+  type: text
+  html: true
+  line_break: true
+  nb_rows: 3
+  default: "123 Medical Center Drive<br>Suite 100<br>City, State 12345"
+
+- label: "Phone"
+  id: phone
+  type: text
+  default: "(555) 123-4567"
+
+- label: "Email"
+  id: email
+  type: text
+  default: "info@healthcare.com"
+
+blocks:
+  - name: "Quick Links Group"
+    type: link_group
+    root: true
+    accept: ['link_item']
+    settings:
+      - label: "Group Title"
+        id: title
+        type: text
+        default: "Quick Links"
+
+  - name: "Link Item"
+    type: link_item
+    root: false
+    settings:
+      - label: "Link"
+        id: link
+        type: link
+        with_text: true
+        default:
+          text: "Link"
+          href: "#"
+
+  - name: "Hours Group"
+    type: hours_group
+    root: true
+    accept: ['hours_item']
+    settings:
+      - label: "Group Title"
+        id: title
+        type: text
+        default: "Hours"
+
+  - name: "Hours Item"
+    type: hours_item
+    root: false
+    settings:
+      - label: "Days"
+        id: days
+        type: text
+        default: "Monday - Friday"
+      - label: "Hours"
+        id: hours
+        type: text
+        default: "8:00 AM - 6:00 PM"
+      - label: "Is Emergency"
+        id: is_emergency
+        type: checkbox
+        default: false
+
+  - name: "Legal Link"
+    type: legal_link
+    root: true
+    settings:
+      - label: "Link"
+        id: link
+        type: link
+        with_text: true
+        default:
+          text: "Privacy"
+          href: "#privacy"
+
+blocks_label: "Footer Content"
+blocks_presentation: "tree"
+
+# Sample content
+sample:
+  settings:
+    copyright: "© 2025 Healthcare Professional. All rights reserved."
+    address: "123 Medical Center Drive<br>Suite 100<br>City, State 12345"
+    phone: "(555) 123-4567"
+    email: "info@healthcare.com"
+  blocks:
+    - type: link_group
+      settings:
+        title: "Quick Links"
+      children:
+        - type: link_item
+          settings:
+            link:
+              text: "Services"
+              href: "#services"
+        - type: link_item
+          settings:
+            link:
+              text: "About Us"
+              href: "#about"
+        - type: link_item
+          settings:
+            link:
+              text: "Our Team"
+              href: "#team"
+        - type: link_item
+          settings:
+            link:
+              text: "Contact"
+              href: "#contact"
+    - type: hours_group
+      settings:
+        title: "Hours"
+      children:
+        - type: hours_item
+          settings:
+            days: "Monday - Friday"
+            hours: "8:00 AM - 6:00 PM"
+            is_emergency: false
+        - type: hours_item
+          settings:
+            days: "Saturday"
+            hours: "9:00 AM - 2:00 PM"
+            is_emergency: false
+        - type: hours_item
+          settings:
+            days: "Sunday"
+            hours: "Closed"
+            is_emergency: false
+        - type: hours_item
+          settings:
+            days: "Emergency Services"
+            hours: "24/7 Available"
+            is_emergency: true
+    - type: legal_link
+      settings:
+        link:
+          text: "Privacy"
+          href: "#privacy"
+    - type: legal_link
+      settings:
+        link:
+          text: "Terms"
+          href: "#terms"
+    - type: legal_link
+      settings:
+        link:
+          text: "Accessibility"
+          href: "#accessibility"

@@ -1,0 +1,47 @@
+<%= maglev_section.wrapper_tag.div class: "relative bg-gradient-to-br from-blue-50 to-white overflow-hidden" do %>
+  <!-- Background Image Overlay -->
+  <% if maglev_section.settings.background_image.present? %>
+    <div class="absolute inset-0 opacity-10">
+      <%= maglev_section.setting_tag :background_image, class: 'w-full h-full object-cover' %>
+    </div>
+  <% end %>
+
+  <!-- Content -->
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+    <div class="max-w-3xl">
+      <!-- Title -->
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
+        <%= maglev_section.setting_tag :title %>
+        <%= maglev_section.setting_tag :subtitle, html_tag: 'span', class: 'block text-blue-600 mt-2' %>
+      </h1>
+
+      <!-- Body -->
+      <%= maglev_section.setting_tag :body, html_tag: 'p', class: 'mt-6 text-lg sm:text-xl text-gray-600 leading-relaxed max-w-2xl' %>
+
+      <!-- CTAs -->
+      <div class="mt-10 flex flex-col sm:flex-row gap-4">
+        <%= maglev_section.setting_tag :primary_cta, class: "btn-primary px-8 py-4 text-base shadow-lg hover:shadow-xl" if maglev_section.settings.show_primary_cta.true? %>
+
+        <%= maglev_section.setting_tag :secondary_cta, class: "btn-outline px-8 py-4 text-base" if maglev_section.settings.show_secondary_cta.true? %>
+      </div>
+    </div>
+
+    <!-- Decorative Elements -->
+    <div class="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-blue-100 rounded-full opacity-20 blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-96 h-96 bg-green-100 rounded-full opacity-20 blur-3xl"></div>
+  </div>
+
+  <!-- Trust Indicators -->
+  <% if maglev_section.blocks.present? %>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="grid grid-cols-2 md:grid-cols-<%= [maglev_section.blocks.count, 4].min %> gap-8 text-center">
+        <% maglev_section.blocks.each do |maglev_block| %>
+          <%= maglev_block.wrapper_tag.div class: 'flex flex-col items-center' do %>
+            <%= maglev_block.setting_tag :icon, html_tag: 'i', class: 'text-4xl text-blue-600 mb-2' %>
+            <%= maglev_block.setting_tag :label, html_tag: 'p', class: 'text-sm font-medium text-gray-600' %>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+<% end %>

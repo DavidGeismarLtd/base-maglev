@@ -1,0 +1,105 @@
+name: Hero Split
+category: hero_split
+
+description: "A split-screen hero section with content on one side and image on the other. Features title, subtitle, service scope text, body text, and dual CTAs. Includes optional facility image with adjustable overlay opacity (Light/Medium/Dark) and configurable content position (Left/Right). Supports repeatable trust stat blocks (e.g., '24/7 Emergency Care', '50+ Specialists'). Perfect for homepage headers showcasing facility features with visual impact."
+
+settings:
+  - label: "Title"
+    id: title
+    type: text
+    default: "Advanced Healthcare Facility"
+
+  - label: "Subtitle"
+    id: subtitle
+    type: text
+    default: "Comprehensive Medical Services"
+
+  - label: "Service Scope"
+    id: service_scope
+    type: text
+    default: "24/7 Emergency Care • Specialized Diagnostics • Surgical Excellence"
+
+  - label: "Body"
+    id: body
+    type: text
+    default: "State-of-the-art medical facility equipped with the latest technology and staffed by board-certified specialists dedicated to your health and wellbeing."
+
+  - label: "Primary CTA"
+    id: primary_cta
+    type: link
+    with_text: true
+    default: "/"
+
+  - label: "Secondary CTA"
+    id: secondary_cta
+    type: link
+    with_text: true
+    default: "/"
+
+  - label: "Facility Image"
+    id: facility_image
+    type: image
+
+  - label: "Image Overlay Opacity"
+    id: overlay_opacity
+    type: select
+    select_options:
+      - label: "Light"
+        value: "Light"
+      - label: "Medium"
+        value: "Medium"
+      - label: "Dark"
+        value: "Dark"
+    default: "Medium"
+
+  - label: "Content Position"
+    id: content_position
+    type: select
+    select_options:
+      - label: "Left"
+        value: "Left"
+      - label: "Right"
+        value: "Right"
+    default: "Left"
+
+blocks:
+  - name: "Trust Indicator"
+    type: trust_stat
+    root: true
+    settings:
+      - label: "Value"
+        id: value
+        type: text
+        default: "24/7"
+      - label: "Label"
+        id: label
+        type: text
+        default: "Emergency Care"
+
+sample:
+  settings:
+    title: "Advanced Healthcare Facility"
+    subtitle: "Comprehensive Medical Services"
+    service_scope: "24/7 Emergency Care • Specialized Diagnostics • Surgical Excellence"
+    body: "State-of-the-art medical facility equipped with the latest technology and staffed by board-certified specialists dedicated to your health and wellbeing."
+    primary_cta:
+      text: "Schedule Consultation"
+      href: "#contact"
+    secondary_cta:
+      text: "View Services"
+      href: "#services"
+    overlay_opacity: "Medium"
+    content_position: "Left"
+  blocks:
+    - type: trust_stat
+      settings:
+        value: "24/7"
+        label: "Emergency Care"
+    - type: trust_stat
+      settings:
+        value: "50+"
+        label: "Specialists"
+    - type: trust_stat
+      settings:
+        value: "ISO"
+        label: "Certified"

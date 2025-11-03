@@ -1,0 +1,103 @@
+<%= maglev_section.wrapper_tag.div class: "relative bg-gradient-to-br from-blue-600 to-blue-700 py-20 overflow-hidden" do %>
+
+  <!-- Background Image Overlay -->
+  <% if maglev_section.settings.background_image.present? %>
+    <div class="absolute inset-0 opacity-10">
+      <%= maglev_section.setting_tag :background_image, class: 'w-full h-full object-cover' %>
+    </div>
+  <% end %>
+
+  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+      <!-- Left: Content -->
+      <div class="text-white">
+        <!-- Icon -->
+        <div class="w-20 h-20 rounded-full bg-white bg-opacity-20 flex items-center justify-center mb-6">
+          <i class="<%= maglev_section.settings.download_icon %> text-4xl text-white"></i>
+        </div>
+
+        <%= maglev_section.setting_tag :title, html_tag: 'h2', class: 'text-4xl font-bold mb-4' %>
+        <%= maglev_section.setting_tag :subtitle, html_tag: 'p', class: 'text-xl text-blue-100 mb-6' %>
+        <%= maglev_section.setting_tag :description, html_tag: 'p', class: 'text-blue-50 leading-relaxed mb-8' %>
+
+        <!-- Benefits List -->
+        <ul class="space-y-3">
+          <% maglev_section.blocks.each do |maglev_block| %>
+            <%= maglev_block.wrapper_tag.li class: 'flex items-center gap-3' do %>
+              <i class="<%= maglev_block.settings.icon %> text-2xl text-green-300"></i>
+              <%= maglev_block.setting_tag :text, html_tag: 'span', class: 'text-blue-50' %>
+            <% end %>
+          <% end %>
+        </ul>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="bg-white rounded-2xl shadow-2xl p-8">
+        <%= maglev_section.setting_tag :form_heading, html_tag: 'h3', class: 'text-2xl font-bold text-gray-900 mb-6 text-center' %>
+
+        <form class="space-y-4">
+          <!-- Name -->
+          <div>
+            <label for="lead-name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+            <input
+              type="text"
+              id="lead-name"
+              name="name"
+              required
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+              placeholder="John Doe">
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label for="lead-email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+            <input
+              type="email"
+              id="lead-email"
+              name="email"
+              required
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+              placeholder="john@example.com">
+          </div>
+
+          <!-- Phone (Optional) -->
+          <div>
+            <label for="lead-phone" class="block text-sm font-medium text-gray-700 mb-2">Phone (Optional)</label>
+            <input
+              type="tel"
+              id="lead-phone"
+              name="phone"
+              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+              placeholder="(555) 123-4567">
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-primary w-full text-center py-4">
+            <i class="<%= maglev_section.settings.download_icon %> mr-2"></i>
+            Download <%= maglev_section.settings.file_type %> Now
+          </button>
+
+          <!-- Privacy Note -->
+          <%= maglev_section.setting_tag :privacy_note, html_tag: 'p', class: 'text-xs text-gray-500 text-center mt-4' %>
+        </form>
+
+        <!-- Trust Badges -->
+        <div class="mt-6 pt-6 border-t border-gray-200 flex items-center justify-center gap-6 text-sm text-gray-600">
+          <div class="flex items-center gap-2">
+            <i class="ri-lock-line text-primary"></i>
+            <span>Secure</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="ri-shield-check-line text-primary"></i>
+            <span>HIPAA Compliant</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decorative Elements -->
+  <div class="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-blue-400 rounded-full opacity-10 blur-3xl"></div>
+  <div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-96 h-96 bg-blue-800 rounded-full opacity-10 blur-3xl"></div>
+<% end %>

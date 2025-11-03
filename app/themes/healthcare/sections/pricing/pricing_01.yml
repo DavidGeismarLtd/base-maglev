@@ -1,0 +1,78 @@
+name: Pricing Table
+category: pricing
+
+description: "A pricing section for displaying healthcare service packages or membership plans. Features section title and subtitle. Includes repeatable pricing plan blocks with plan name, price, billing period, description, CTA button, 'popular' badge option, and nested feature items (checkmark list of included services/benefits). Plans are displayed in a responsive grid layout with visual emphasis on popular plans. Perfect for membership programs, wellness packages, or tiered service offerings."
+
+settings:
+  - label: "Title"
+    id: title
+    type: text
+    default: "Transparent Pricing for Private Services"
+
+  - label: "Subtitle"
+    id: subtitle
+    type: text
+    default: "No hidden fees, clear costs"
+
+  - label: "Insurance Accepted Text"
+    id: insurance_text
+    type: text
+    default: "Insurance Accepted"
+
+  - label: "Show Disclaimer"
+    id: show_disclaimer
+    type: checkbox
+    default: true
+
+  - label: "Disclaimer"
+    id: disclaimer
+    type: text
+    html: true
+    nb_rows: 3
+    default: "Prices are estimates and may vary based on individual circumstances. Insurance coverage may apply."
+
+  - label: "CTA Button"
+    id: cta_button
+    type: link
+    with_text: true
+    default:
+      text: "Schedule a Consultation"
+      href: "#contact"
+
+  - label: "Show CTA"
+    id: show_cta
+    type: checkbox
+    default: true
+
+blocks:
+  - type: service_price_item
+    settings:
+      - label: "Service Name"
+        id: service_name
+        type: text
+        default: "General Consultation"
+
+      - label: "Price"
+        id: price
+        type: text
+        default: "$150"
+
+      - label: "Duration"
+        id: duration
+        type: text
+        default: "30 min"
+
+      - label: "Description"
+        id: description
+        type: text
+        default: "Comprehensive health assessment with board-certified physician"
+
+      - label: "Icon"
+        id: icon
+        type: icon
+        default: "ri-stethoscope-line"
+
+      - label: "Insurance Accepted"
+        id: insurance_accepted
+        type: checkbox
+        default: true

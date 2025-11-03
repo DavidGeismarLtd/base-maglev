@@ -1,0 +1,81 @@
+<%= maglev_section.wrapper_tag.div class: "bg-light py-20" do %>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <%= maglev_section.setting_tag :title, html_tag: 'h2', class: 'text-4xl font-bold text-gray-900 mb-4' %>
+      <%= maglev_section.setting_tag :subtitle, html_tag: 'p', class: 'text-xl text-gray-600' %>
+    </div>
+
+    <% if maglev_section.settings.layout_style.value == "Grid" %>
+      <!-- Grid Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <% maglev_section.blocks.each do |maglev_block| %>
+          <%= maglev_block.wrapper_tag.div class: 'bg-white rounded-xl p-6 border border-gray-200 hover:border-primary hover:shadow-lg transition-all duration-200' do %>
+            <div class="flex items-start gap-4">
+              <div class="relative flex-shrink-0">
+                <div class="w-16 h-16 rounded-full bg-primary bg-opacity-10 flex items-center justify-center">
+                  <i class="<%= maglev_block.settings.icon %> text-3xl text-primary"></i>
+                </div>
+                <% if maglev_block.settings.highlight_value.present? %>
+                  <div class="absolute -top-2 -right-2 bg-primary text-white text-xs font-bold px-2 py-1 rounded-full">
+                    <%= maglev_block.settings.highlight_value %>
+                  </div>
+                <% end %>
+              </div>
+              <div class="flex-1">
+                <%= maglev_block.setting_tag :title, html_tag: 'h3', class: 'text-lg font-bold text-gray-900 mb-2' %>
+                <%= maglev_block.setting_tag :description, html_tag: 'p', class: 'text-gray-600 text-sm leading-relaxed' %>
+              </div>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+
+    <% elsif maglev_section.settings.layout_style.value == "List" %>
+      <!-- List Layout -->
+      <div class="max-w-3xl mx-auto space-y-6">
+        <% maglev_section.blocks.each do |maglev_block| %>
+          <%= maglev_block.wrapper_tag.div class: 'flex items-start gap-6 bg-white rounded-xl p-6 border border-gray-200' do %>
+            <div class="relative flex-shrink-0">
+              <div class="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center shadow-lg">
+                <i class="<%= maglev_block.settings.icon %> text-3xl text-white"></i>
+              </div>
+              <% if maglev_block.settings.highlight_value.present? %>
+                <div class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 bg-white text-primary text-xs font-bold px-3 py-1 rounded-full border-2 border-primary">
+                  <%= maglev_block.settings.highlight_value %>
+                </div>
+              <% end %>
+            </div>
+            <div class="flex-1 pt-2">
+              <%= maglev_block.setting_tag :title, html_tag: 'h3', class: 'text-xl font-bold text-gray-900 mb-2' %>
+              <%= maglev_block.setting_tag :description, html_tag: 'p', class: 'text-gray-600 leading-relaxed' %>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+
+    <% else %>
+      <!-- Horizontal Layout -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <% maglev_section.blocks.each do |maglev_block| %>
+          <%= maglev_block.wrapper_tag.div class: 'text-center' do %>
+            <div class="relative inline-block mb-4">
+              <div class="w-24 h-24 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center shadow-xl mx-auto">
+                <i class="<%= maglev_block.settings.icon %> text-4xl text-white"></i>
+              </div>
+              <% if maglev_block.settings.highlight_value.present? %>
+                <div class="absolute -top-2 -right-2 bg-white text-primary text-sm font-bold px-3 py-1 rounded-full border-2 border-primary shadow-lg">
+                  <%= maglev_block.settings.highlight_value %>
+                </div>
+              <% end %>
+            </div>
+            <%= maglev_block.setting_tag :title, html_tag: 'h3', class: 'text-lg font-bold text-gray-900 mb-2' %>
+            <%= maglev_block.setting_tag :description, html_tag: 'p', class: 'text-gray-600 text-sm leading-relaxed' %>
+          <% end %>
+        <% end %>
+      </div>
+    <% end %>
+
+  </div>
+<% end %>

@@ -1,0 +1,71 @@
+<%
+  # Determine overlay opacity
+  overlay_class = case maglev_section.settings.overlay_opacity.value
+  when "Light"
+    "bg-blue-900 bg-opacity-40"
+  when "Dark"
+    "bg-blue-900 bg-opacity-70"
+  else
+    "bg-blue-900 bg-opacity-50"
+  end
+
+  # Determine content position
+  flex_direction = maglev_section.settings.content_position.value == "Right" ? "lg:flex-row-reverse" : "lg:flex-row"
+%>
+
+<%= maglev_section.wrapper_tag.div class: "relative min-h-screen flex items-center overflow-hidden" do %>
+  <!-- Background Image with Overlay -->
+  <div class="absolute inset-0 z-0">
+    <% if maglev_section.settings.facility_image.present? %>
+      <%= maglev_section.setting_tag :facility_image, class: 'w-full h-full object-cover' %>
+    <% else %>
+      <div class="w-full h-full bg-gradient-to-br from-blue-50 to-blue-100"></div>
+    <% end %>
+    <div class="absolute inset-0 <%= overlay_class %>"></div>
+  </div>
+
+  <!-- Content Container -->
+  <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="flex flex-col <%= flex_direction %> items-center gap-12 lg:gap-16">
+
+      <!-- Text Content -->
+      <div class="flex-1 text-white">
+        <!-- Subtitle -->
+        <%= maglev_section.setting_tag :subtitle, html_tag: 'p', class: 'text-sm font-semibold uppercase tracking-wider text-blue-200 mb-4' %>
+
+        <!-- Title -->
+        <%= maglev_section.setting_tag :title, html_tag: 'h1', class: 'text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6' %>
+
+        <!-- Service Scope -->
+        <%= maglev_section.setting_tag :service_scope, html_tag: 'p', class: 'text-lg sm:text-xl font-medium text-blue-100 mb-6 border-l-4 border-white pl-4' %>
+
+        <!-- Body -->
+        <%= maglev_section.setting_tag :body, html_tag: 'p', class: 'text-lg text-blue-50 leading-relaxed mb-8 max-w-2xl' %>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4">
+          <%= maglev_section.setting_tag :primary_cta, class: "btn-primary px-8 py-4 text-base shadow-xl" %>
+          <%= maglev_section.setting_tag :secondary_cta, class: "inline-flex items-center justify-center px-8 py-4 text-base font-semibold rounded-lg text-white bg-white bg-opacity-20 hover:bg-opacity-30 backdrop-blur-sm border-2 border-white transition-all duration-200" %>
+        </div>
+
+        <!-- Trust Indicators -->
+        <% if maglev_section.blocks.present? %>
+          <div class="mt-12 grid grid-cols-<%= [maglev_section.blocks.count, 3].min %> gap-6 max-w-xl">
+            <% maglev_section.blocks.each_with_index do |maglev_block, index| %>
+              <%= maglev_block.wrapper_tag.div class: "text-center #{index > 0 && index < maglev_section.blocks.count - 1 ? 'border-l border-r border-blue-300' : ''}" do %>
+                <%= maglev_block.setting_tag :value, html_tag: 'div', class: 'text-3xl font-bold text-white mb-1' %>
+                <%= maglev_block.setting_tag :label, html_tag: 'div', class: 'text-sm text-blue-100' %>
+              <% end %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Image Side (for spacing when image is background) -->
+      <div class="flex-1 hidden lg:block"></div>
+    </div>
+  </div>
+
+  <!-- Decorative Elements -->
+  <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent z-10"></div>
+<% end %>

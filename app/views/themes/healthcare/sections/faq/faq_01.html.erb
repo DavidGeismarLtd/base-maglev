@@ -1,0 +1,72 @@
+<%= maglev_section.wrapper_tag.div class: "bg-white py-20" do %>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <%= maglev_section.setting_tag :title, html_tag: 'h2', class: 'text-4xl font-bold text-gray-900 mb-4' %>
+      <%= maglev_section.setting_tag :subtitle, html_tag: 'p', class: 'text-xl text-gray-600' %>
+    </div>
+
+    <% if maglev_section.settings.layout_style.value == "Accordion" %>
+      <!-- Accordion Layout -->
+      <div data-controller="accordion" data-accordion-allow-multiple-value="false" class="space-y-4">
+        <% maglev_section.blocks.each_with_index do |maglev_block, index| %>
+          <%= maglev_block.wrapper_tag.div data: { accordion_target: 'item' }, class: 'bg-light border border-gray-200 rounded-lg overflow-hidden hover:border-primary transition-colors duration-200' do %>
+            <button
+              data-action="click->accordion#toggle"
+              class="w-full flex items-center justify-between cursor-pointer p-6 font-semibold text-gray-900 hover:text-primary text-left">
+              <div class="flex items-center gap-4">
+                <i class="<%= maglev_block.settings.icon %> text-2xl text-primary"></i>
+                <%= maglev_block.setting_tag :question, html_tag: 'span', class: 'text-lg' %>
+              </div>
+              <i data-accordion-target="icon" class="ri-arrow-down-s-line text-2xl text-gray-400 transition-transform duration-200"></i>
+            </button>
+            <div data-accordion-target="content" class="hidden px-6 pb-6 pt-2">
+              <%= maglev_block.setting_tag :answer, html_tag: 'p', class: 'text-gray-600 leading-relaxed pl-10' %>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+
+    <% elsif maglev_section.settings.layout_style.value == "Two Column" %>
+      <!-- Two Column Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <% maglev_section.blocks.each do |maglev_block| %>
+          <%= maglev_block.wrapper_tag.div class: 'space-y-3' do %>
+            <div class="flex items-start gap-3">
+              <i class="<%= maglev_block.settings.icon %> text-2xl text-primary flex-shrink-0 mt-1"></i>
+              <%= maglev_block.setting_tag :question, html_tag: 'h3', class: 'text-lg font-bold text-gray-900' %>
+            </div>
+            <%= maglev_block.setting_tag :answer, html_tag: 'p', class: 'text-gray-600 leading-relaxed pl-9' %>
+          <% end %>
+        <% end %>
+      </div>
+
+    <% else %>
+      <!-- Cards Layout -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <% maglev_section.blocks.each do |maglev_block| %>
+          <%= maglev_block.wrapper_tag.div class: 'bg-light border border-gray-200 rounded-xl p-6 hover:border-primary hover:shadow-lg transition-all duration-200' do %>
+            <div class="flex items-start gap-4 mb-4">
+              <div class="w-12 h-12 rounded-full bg-primary bg-opacity-10 flex items-center justify-center flex-shrink-0">
+                <i class="<%= maglev_block.settings.icon %> text-2xl text-primary"></i>
+              </div>
+              <%= maglev_block.setting_tag :question, html_tag: 'h3', class: 'text-lg font-bold text-gray-900 pt-2' %>
+            </div>
+            <%= maglev_block.setting_tag :answer, html_tag: 'p', class: 'text-gray-600 leading-relaxed' %>
+          <% end %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <!-- Contact CTA -->
+    <% if maglev_section.settings.show_cta.true? %>
+      <div class="mt-12 text-center p-8 bg-light rounded-xl border border-gray-200">
+        <%= maglev_section.setting_tag :cta_text, html_tag: 'p', class: 'text-gray-700 mb-4' do %>
+          <i class="ri-question-answer-line text-2xl text-primary mr-2"></i>
+        <% end %>
+        <a href="<%= maglev_section.settings.cta_button_link %>" class="btn-primary"><%= maglev_section.settings.cta_button_text %></a>
+      </div>
+    <% end %>
+  </div>
+<% end %>
